@@ -2,7 +2,7 @@ Managed-By: skai
 Managed-Id: guide.design-promotion
 Managed-Source: Guides/Design/design-promotion.md
 Managed-Adapter: repo-source
-Managed-Updated-At: 2026-11-18
+Managed-Updated-At: 2026-11-26
 
 # Design Promotion
 
@@ -57,9 +57,9 @@ At a planned gate, summarize what you did and what happens next, end with the ga
   next run folds afresh.
   - `⏳ GATE: Next: Review <production | the base's drawings and Design Changes>. Say "next" to confirm and archive the package, or what to change.`
 
-An unexpected blocker takes `⏳ GATE: Blocked: <reason>. Resolve and say "next" to continue.` and a STOP until the supervisor resolves it. This workflow's own blocked gates:
-- A readiness failure (1–3 except an open request part; 5 if an outcome invalidates mockups), `C1` or `C2`
-  failure, or a design change requested at either gate returns to authoring:
+An unexpected blocker takes `⏳ GATE: Blocked: <reason>. Resolve and say "next" to continue.` and a STOP until the supervisor resolves it. Sources that conflict on something the work depends on are a blocker, as is a failing check on something this task did not change. Do not pick a side; STOP at a blocked gate, saying what you found. This workflow's own blocked gates:
+- Except for conflicts above, readiness failures (1–3 except open request parts; 5 for invalidated mockups),
+  `C1`/`C2` failures or requested design changes return to authoring:
   `⏳ GATE: Blocked: <C1 | C2 | readiness condition | requested design change> — <what failed>. The package returns to authoring; re-run promotion once it is resolved.`
 - Without a failure, open request parts, existing destinations, pending outcomes, another
   promotion waiting for its review (6) and a conflict (7) take the standard blocked gate naming

@@ -2,7 +2,7 @@ Managed-By: skai
 Managed-Id: guide.design-specs-authoring
 Managed-Source: Guides/DesignSpecs/design-specs-authoring.md
 Managed-Adapter: repo-source
-Managed-Updated-At: 2026-11-11
+Managed-Updated-At: 2026-11-26
 
 # Design Specs Authoring
 
@@ -90,7 +90,7 @@ Workflow-specific gate notes:
   Checks, then `check-changes` on `## Spec Changes`. One evidence line per check under
   `## Verification`, in promotion's evidence form; a check with no line has not run. `V5` means
   inspecting the design file; a missing drawing for a state this package's changes prescribe is
-  a Discussion item, not a failed gate. Fix the artifact before the gate.
+  a Discussion item, not a failed gate. Fix failures in changed content.
 - Drawing items (*Undrawn States*, *Design vs. App Differences*) stay open until the drawing exists
   and the agent has seen it. Requirements gaps (*Requirements Gaps*) stay open until the product
   spec outcome reaches the draft, unless they carry a **Gap** line; otherwise the gate stays blocked.
@@ -151,7 +151,7 @@ Reopening follows product specs authoring
 
 **Audit:** on an audit request or changed guides, before any edit run `V1`–`V10` over every
 draft. A failure in what this package changed is a Discussion item with a proposed fix, blocking
-until resolved; one already in unchanged content starts a package against the base.
+until resolved.
 
 ## Drafting
 
@@ -224,7 +224,7 @@ Name a frame, node or file only where the reader must go to it.
 
 ### What Earns an Item
 
-Only supervisor-dependent spec changes: design/app differences, undrawn states, requirements gaps
+Sources that conflict on something the work depends on earn a Discussion item, as does a failing check on something this task did not change. Do not pick a side; say what you found and recommend. Otherwise, only supervisor-dependent spec changes: design/app differences, undrawn states, requirements gaps
 awaiting a decision, ambiguous modify/retire or placement calls, unresolved product intent, and audit
 failures. Draft settled behavior and your authorized choices directly; record givens as assumptions. A decision the
 supervisor supplies without an item is recorded as a checked item with its Decision line.

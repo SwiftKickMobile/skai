@@ -2,7 +2,7 @@ Managed-By: skai
 Managed-Id: guide.process-flow
 Managed-Source: Guides/Core/process-flow.md
 Managed-Adapter: repo-source
-Managed-Updated-At: 2026-11-10
+Managed-Updated-At: 2026-11-26
 
 # Process flow (house style reference)
 
@@ -44,7 +44,7 @@ Once a `⏳ GATE:` line is emitted, every subsequent response from the agent —
 
 The gate stays "on" between turns. Re-emitting the gate line at the end of every response is mandatory, not optional.
 
-Why: long back-and-forth stretches across many responses. By turn five or ten, the supervisor (and sometimes the agent) can no longer see the original gate line without scrolling back, and the conversation can drift onto an unstated implicit gate. The persistence rule fixes this mechanically — the current gate is always visible in the latest response.
+Why: in a long exchange the original gate line scrolls out of view, and the conversation can drift onto an unstated gate. Repeating it keeps the current gate visible in the latest response.
 
 Rules:
 - Re-emit the *same* gate line, verbatim. Do not paraphrase, shorten, or omit it across turns.
@@ -78,6 +78,10 @@ Use:
 `⏳ GATE: Blocked: <reason>. Resolve and say "next" to continue.`
 
 Blocked gates may occur at any point in a workflow. They are not limited to the planned gates listed in a guide.
+
+A guide whose work builds on more than one source, and whose job is not to decide between them, inlines one conflict sentence verbatim; the sanity scan checks it. A guide with a Discussion section uses the form in § Sub-bullet labels; any other uses this one, after its unexpected-blocker sentence:
+
+> Sources that conflict on something the work depends on are a blocker, as is a failing check on something this task did not change. Do not pick a side; STOP at a blocked gate, saying what you found.
 
 Keep blocked-gate behavior generic unless a workflow has concrete blocker cases discovered through retros and documented in that guide.
 
@@ -254,13 +258,17 @@ Inlined verbatim beside each Discussion-phase guide's Discussion rules; the sani
 
 > A gap on an input you rely on, or an item of yours that cannot be resolved because something outside this work is not yet known, is handled per [`known-gaps.md`](../Core/known-gaps.md).
 
+Inline the Discussion form (§ Blocked gates) verbatim beside the guide's rule for what earns an item, before any filter; the filter covers other choices:
+
+> Sources that conflict on something the work depends on earn a Discussion item, as does a failing check on something this task did not change. Do not pick a side; say what you found and recommend.
+
 ### Resolution
 
 On the supervisor's explicit approval of an item:
 1. Check the box (`- [x]`).
 2. Append `- **Decision** <the outcome, in words>.` as the last sub-bullet. For a gap, remove its **Gap** line and state the outcome and which it was: answered, placeholder adopted, or omitted.
 
-The original question/proposal/tradeoff stays visible. The why-this-was-discussed trail is preserved for later review. Keep at most one **Decision** line; on reopening, remove it and uncheck the box (the log retains it). Replace a changed Decision and log `decided` again; `reopened` means withdrawn with no replacement, so the item waits open. Remove a resolved item nothing current cites or needs; its log entries stay.
+The original question, proposal or tradeoff stays visible, so why it was discussed can be reviewed later. Keep at most one **Decision** line; on reopening, remove it and uncheck the box (the log retains it). Replace a changed Decision and log `decided` again; `reopened` means withdrawn with no replacement, so the item waits open. Remove a resolved item nothing current cites or needs; its log entries stay.
 
 ### Decision Log
 
@@ -274,21 +282,21 @@ A discussion phase is gated by the state of its items, not by a separate phase-c
 
   `⏳ GATE: Blocked: <N> open items in Discussion. Resolve them to proceed to <next phase>.`
 
-- **The moment every non-gap item is resolved** (all non-gap items `- [x]`, or the discussion produced zero items because inputs fully specify the work), the agent emits the **planned** gate that advances out of the discussion phase, listing open gaps. This is the *first planned gate* of a discussion-based workflow.
+- **The moment every non-gap item is resolved** (all non-gap items `- [x]`, or the discussion produced zero items because inputs fully specify the work), the agent emits the **planned** gate that advances out of the discussion phase, listing open gaps.
 
   `⏳ GATE: Next: Discussion complete<; N open gaps carried>. Say "next" to advance to <next phase>.`
 
 The discussion-resolution gate is itself the first planned gate — there is no separate "draft is ready, please review" gate before the discussion begins. The drafting response ends with either the blocked gate (typical) or the planned gate.
 
-This pattern makes the discussion-phase state explicit at every turn: the agent is either blocked on the supervisor's decisions or asking permission to advance. There is no in-between "discussion still going, no gate" state.
+So the state is explicit at every turn: the agent is either blocked on the supervisor's decisions or asking permission to advance, never in between.
 
 ### Topic-organized, items inline
 
 Each topic is its own `###` subsection. The topic's `- [ ]` items live directly inside it.
 
-**Anti-pattern: aggregator sections.** Do NOT create workflow-shaped sections (`## Questions`, `## Decisions`, `## Tradeoffs`, `## Open Items`) that pull items out of their topics and roll them up. The aggregator-section anti-pattern adds indirection that makes the discussion harder for the supervisor to manage, and it breaks the "marker count = real decisions" property when topic headings get marked alongside their items.
+**Anti-pattern: aggregator sections.** Do NOT create workflow-shaped sections (`## Questions`, `## Decisions`, `## Tradeoffs`, `## Open Items`) that pull items out of their topics and roll them up. They add indirection that makes the discussion harder for the supervisor to manage, and break the "marker count = real decisions" property when topic headings get marked alongside their items.
 
-The marker count across the discussion equals the number of real decisions. If a heading is being marked, or an aggregator section is forming, both signals indicate the schema is being misused.
+The marker count across the discussion equals the number of real decisions. A marked heading or a forming aggregator section means the schema is being misused.
 
 ### Example
 
@@ -340,8 +348,6 @@ A gap and the log after D01 was decided:
 Every guide whose agent writes for people inlines this sentence verbatim at its Purpose's end (content-rule guides: in writing rules); the sanity scan checks it:
 
 > Everything you write for a person follows [`writing-style.md`](../Core/writing-style.md); read it before writing.
-
-
 
 ## Project Addendum
 

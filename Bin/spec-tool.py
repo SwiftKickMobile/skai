@@ -56,8 +56,8 @@ Usage:
         Rewrite spec files in place so every occurrence of a glossary term is linked. Terms are
         read from every root (a later root overlays an earlier one, as in validate), but only
         files under the last root are rewritten: `link-terms CATALOG DRAFTS` links the drafts and
-        never modifies a catalog file (an unlinked use there is validate's note, settled when
-        that file is next touched); `link-terms CATALOG` alone, a migration, rewrites the catalog.
+        never modifies a catalog file (an unlinked use there is validate's note); `link-terms
+        CATALOG` alone, a migration, rewrites the catalog.
 
     python3 spec-tool.py convert ROOT [ROOT ...]
         The migration converter: rewrite files in place from the old shape to the new — "## <ID>"

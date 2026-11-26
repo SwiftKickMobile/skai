@@ -1,0 +1,19 @@
+# See something, say something — findings log
+
+| Pass date | Finding | Disposition | Evidence |
+|---|---|---|---|
+| 2026-11-26 | r1 F1: maintainer rules select guides by a heuristic that also fits excluded guides | accepted in part | Problem accepted; the reviewer's list of guide names rejected (supervisor: house style names no guides). House style defines the guides by property |
+| 2026-11-26 | r1 F2: exclusive Discussion filters compete with the conflict sentence in four guides | accepted | Sentence placed before each filter; filters scoped to other choices |
+| 2026-11-26 | r1 F3: `validate` reports an untouched-base fault as a note with exit 0, so the rule never triggers | accepted | Verified at `Bin/spec-tool.py` (`i.note = i.path in outside`; `blocking = [i for i in issues if not i.note]`) |
+| 2026-11-26 | r1 F4: promotion returns a package to authoring for a readiness failure on unchanged content in a held file | logged | The return is a blocked gate the supervisor reads and can redirect; authoring holds the Discussion; no wrong action taught |
+| 2026-11-26 | r1 A1: both promotion Purposes keep "base defects start a package against it" | accepted | Leftover of the deleted rule |
+| 2026-11-26 | r1 A2: dev specs implementation transfers a design conflict to authoring with no stop of its own | supervisor decision | Guide left out of this change; it takes the Discussion form under skai#147 (note posted there). E20, E21 withdrawn |
+| 2026-11-26 | r1 F4, raised again as part of r2 F1: promotion returns a failure on unchanged content to authoring with "I am reopening the package to fix it" | accepted on second sighting (was log only) | The gate line picks a side; the three return-to-authoring bullets now open "Except for conflicts above" |
+| 2026-11-26 | r2 F1: repair and return instructions near the sentence ignore whether the task changed the content | accepted, except design authoring's two "Fix each…" lines (logged) | Pre-gate passes say "Fix failures in changed content"; both spec promotion readiness paragraphs point to *Gates*. Logged part: design authoring's structure and package checks run on drawings the task made, and the next line already sends an input/drawing disagreement to Discussion |
+| 2026-11-26 | r2 F2: the product specs promotion example carries "1 note outside it" through to a successful write | accepted | Both evidence lines now report 0 diagnostics |
+| 2026-11-26 | r2 F3: in UI Map implementation the sentence can be read to cover every code-to-map difference | accepted | Discussion opens "Ordinary code-to-target deviations follow *Finding disposition*" |
+| 2026-11-26 | r2 F4: the house style says "beside" the item rule; "before any filter, the filter covers other choices" was stated nowhere | accepted | Stated in process-flow § Sub-bullet labels and `gated-workflows.md`; the scan checks a filter that shuts out the sentence's cases |
+| 2026-11-26 | r2 appendix A1: two README workflow summaries keep the old rule | accepted (outside the binding target; fixed in README) | Both clauses deleted |
+| 2026-11-26 | r3 F1: UI Map architecture's Route kind and pre-gate check restate the item filter without "other"; design authoring's design-iteration exemption could shut out a conflict about copy or look | accepted for UI Map architecture; rejected for design authoring | Both restatements now point to the Discussion rules above. Rejected part: design iteration is work on the drawings, not a conflict between sources; "Other design iteration" would call a conflict a kind of iteration |
+| 2026-11-26 | r3 F2: two README promotion summaries route every failing check to authoring | logged | A summary for a person choosing a skill states the common route; the agent running promotion reads the guide, which carries the exception |
+| 2026-11-26 | r4: no findings | pass closed by the stop rule | A fresh round over the current text left nothing to apply |

@@ -2,7 +2,7 @@ Managed-By: skai
 Managed-Id: guide.design-authoring
 Managed-Source: Guides/Design/design-authoring.md
 Managed-Adapter: repo-source
-Managed-Updated-At: 2026-11-18
+Managed-Updated-At: 2026-11-26
 
 # Design Authoring
 
@@ -149,7 +149,7 @@ so, and the supervisor resolves it by approving the recommended option as a tria
 
 An item is a decision the agent needs from the supervisor: a departure from the base or an
 existing design that the agent proposes, behavior that looks like a defect, a product question the inputs leave open, a scope
-call that could go either way. Design iteration (layout, spacing, copy, the look) and changes the supervisor asks for at a review
+call that could go either way. Sources that conflict on something the work depends on earn a Discussion item, as does a failing check on something this task did not change. Do not pick a side; say what you found and recommend. Design iteration (layout, spacing, copy, the look) and changes the supervisor asks for at a review
 need no new item; the design is the record. One that changes an existing decision replaces it and logs the change.
 
 With no items, Discussion is one sentence saying which input settled the designs and where to review

@@ -2,7 +2,7 @@ Managed-By: skai
 Managed-Id: guide.dev-specs-authoring
 Managed-Source: Guides/DevSpecs/dev-specs-authoring.md
 Managed-Adapter: repo-source
-Managed-Updated-At: 2026-11-11
+Managed-Updated-At: 2026-11-26
 
 # Dev Specs Authoring
 
@@ -158,10 +158,10 @@ Use `[Question]` for the rare case with no defensible recommendation. Its `**Que
 its `**Proposal**` states the provisional resolution used by the API Sketch, when there is one.
 All other items are `[Proposal]` or `[Tradeoff]`.
 
-Give a choice a discussion ID (`D#`) only when supervisor review has leverage: it creates a long-lived
+Sources that conflict on something the work depends on earn a Discussion item, as does a failing check on something this task did not change. Do not pick a side; say what you found and recommend. Give any other choice a discussion ID (`D#`) only when supervisor review has leverage: it creates a long-lived
 contract, has broad impact, is costly to reverse, commits to an external system, or materially constrains
 future work. Encode clear implications of inputs, project conventions, or existing architecture directly.
-Answer supervisor questions directly; create a discussion item only for a material choice.
+Answer supervisor questions directly.
 
 On explicit approval, preserve the item, check it, and append:
 
@@ -176,7 +176,7 @@ reopens an item: remove Decision, uncheck, and log `reopened`. End with append-o
 `- <ID> decided|gap|reopened — <one line>` per state change. Retain entries after item removal.
 
 If feedback changes the proposal, update the discussion and all affected design content before
-responding. Add or split an item only when the new decision meets the same materiality bar.
+responding. Add or split an item only by the rules above.
 
 ### Returning to Discussion
 

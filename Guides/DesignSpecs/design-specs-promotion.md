@@ -2,7 +2,7 @@ Managed-By: skai
 Managed-Id: guide.design-specs-promotion
 Managed-Source: Guides/DesignSpecs/design-specs-promotion.md
 Managed-Adapter: repo-source
-Managed-Updated-At: 2026-11-11
+Managed-Updated-At: 2026-11-26
 
 # Design Specs Promotion
 
@@ -11,7 +11,7 @@ Print `📖 SKAI guide: design-specs-promotion` now, as a line of its own. Read 
 ## Purpose
 
 Fold the approved package into its **base** per [`change-requests.md`](../Core/change-requests.md), then archive. Only promotion writes canon except verified dev specs
-known-difference cleanup. Validate and prepare destination links; preserve prose, IDs, notes and drafts. Return package defects to authoring; a defect in the base starts a package against it.
+known-difference cleanup. Validate and prepare destination links; preserve prose, IDs, notes and drafts. Return package defects to authoring.
 
 Use [rules/checks](design-specs.md), [formats](design-specs-artifacts.md) and
 [shape/tool](../Core/spec-file-shape.md).
@@ -51,7 +51,7 @@ Planned gates are this workflow's expected review points. At each:
 
 In a planned gate, `<what happens after your response>` describes the agent's action after supervisor advance intent. For a non-standard gate, describe the exact supervisor response or handoff needed to resume.
 
-For an unexpected blocker, use the blocked gate line and STOP until the supervisor resolves it.
+For an unexpected blocker, use the blocked gate line and STOP until the supervisor resolves it. Sources that conflict on something the work depends on are a blocker, as is a failing check on something this task did not change. Do not pick a side; STOP at a blocked gate, saying what you found.
 
 Workflow-specific gate notes:
 - Promotion Checks is the sole review before the base changes; `next` executes checks, writes the
@@ -60,11 +60,9 @@ Workflow-specific gate notes:
   - `⏳ GATE: Next: Write <N> items into <paths>. Say "next" or what to change.`
 
 Workflow-specific blocked gates:
-- A readiness failure, a `V1`–`V10` failure or requested draft edits return the package to
-  authoring; record the cause; use:
+- Except for conflicts above, readiness or `V1`–`V10` failures and requested draft edits return
+  to authoring; record the cause; use:
   `⏳ GATE: Blocked: <what failed, in words> (<V# | readiness condition | requested wording>). I am reopening the package to fix it, then promotion runs again.`
-- A base contradiction that would make the write inconsistent takes the standard blocked
-  gate; a package against the base fixes it.
 - An archive collision, inaccessible references, the design file unreachable for `V5`, or an
   archival failure use the standard blocked gate; recovery follows *Archive the Package*.
 
@@ -113,17 +111,17 @@ overwrite or merge into a promoted path.
 
 ### Readiness Screen
 
-Run `validate <specs root> <drafts>`, `check-changes` and `render` for a current page; then verify:
+Run `validate <specs root> <drafts>` (read every diagnostic, `note:` lines included), `check-changes` and `render` for a current page; then verify:
 
 1. Into production: no other open `design-specs/` request part in the change; no open Discussion item or gap
    ([`known-gaps.md`](../Core/known-gaps.md)) in the package or the change's promoted `design-specs/` sub-packages, at any depth.
-2. `validate` reports no fault in a held file and no conflict the projection introduces; a fault already in an untouched base file never blocks: start a package against the base.
+2. `validate` reports no fault in a held file and no conflict the projection introduces.
 3. `check-changes` passes: every change has a `## Spec Changes` entry or Touches line at the artifact
    formats' granularity, with the right operation; no entry names an unchanged or absent target.
 4. Every modified or retired ID or glossary entry has its sweep under `## Verification`.
 5. Apply outcomes for non-base inputs its decisions changed ([`change-requests.md`](../Core/change-requests.md) rule 8), now and at the base write.
 
-Record failures in Evidence, not checks; return to authoring. Pending outcomes (5), open request parts (1), and cited requirements not canonical into
+Record failures in Evidence, not checks; follow *Gates*. Pending outcomes (5), open request parts (1), and cited requirements not canonical into
 production (`C2` repoints draft links) are not failures: record them there; name them at the failure's
 gate, or the standard blocked gate if none.
 

@@ -11,6 +11,7 @@ If the guide you're writing or editing includes a discussion phase (a phase wher
 - the sub-bullet labels (`Concern` / `Proposal` / `Options` / `Detail` / `Why` / `Gap` / `Decision`)
 - the resolution mechanic (check the box + append `- **Decision** <resolution>.`; at most one Decision line, removed on reopen; a changed decision replaces it and logs `decided` again; `reopened` only for a withdrawn decision with no replacement; a resolved item stays while something current cites it or it explains the current drafts, else it is removed and the log keeps its record)
 - gaps: an item that cannot be resolved because something outside the work is not yet known stays open with a `- **Gap** <the placeholder alone, or "no placeholder">` line, does not count toward the blocked gate, and blocks promotion; the one pointer sentence every Discussion-phase guide inlines verbatim next to its Discussion rules (copy it from process-flow § Sub-bullet labels — it sends the agent to `Guides/Core/known-gaps.md` for the workflow, which is never inlined)
+- conflicts: inline the Discussion form of the conflict sentence verbatim beside the guide's rule for what earns an item, before any filter; the filter covers other choices (process-flow § Blocked gates says which guides carry one; copy the text from § Sub-bullet labels)
 - `## Decision Log`: the artifact's last section, one `- <ID> <state> — <one line>` per state change (`decided` / `gap` / `reopened`), append-only, no dates, entries may outlive their items; put it in the guide's artifact skeleton
 - the discussion-phase gate cycle (blocked while non-gap items remain, planned the moment they're all resolved — the *first planned gate* of a discussion-based workflow — naming any open gaps carried)
 
@@ -97,6 +98,7 @@ Progress tracking (**authoritative marker convention for skai workflow guides** 
 - Use the standardized gate invariants and add workflow-specific planned gates. Preserve explicitly declared control variants; missing or contradictory approval, persistence or blocked-stop behavior is still a defect.
 - If the guide has a custom review/handoff gate, explicitly state the exact `⏳ GATE: Next: ...` response and what supervisor action resumes the workflow.
 - Keep blocked-gate behavior generic unless the workflow has concrete blocker cases discovered through retros.
+- A guide that carries a conflict sentence (process-flow § Blocked gates) and has no Discussion section adds the stop form after its unexpected-blocker sentence, verbatim.
 - Every place the guide says the agent must STOP and wait on the supervisor must correspond to a `⏳ GATE:` line in the runtime behavior.
 - After the template block, list this guide's workflow-specific gates.
 

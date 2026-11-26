@@ -2,7 +2,7 @@ Managed-By: skai
 Managed-Id: guide.ui-map-implementation
 Managed-Source: Guides/UIMap/ui-map-implementation.md
 Managed-Adapter: repo-source
-Managed-Updated-At: 2026-11-12
+Managed-Updated-At: 2026-11-26
 
 # UI Map Implementation
 
@@ -243,7 +243,7 @@ The implement/handoff line is the mechanical/non-mechanical line for work that a
 
 ## Discussion
 
-Findings that need a **decision** are resolved here, mirroring the architecture skill's discussion. A finding whose disposition is already clear needs no discussion item — it goes straight into Code Changes when that stage runs: a UI-map-owned finding as `implement`/`placeholder` in Build or `planned` in Plan, and a **clear-cut handoff as `handoff`** (the supervisor weighs in on handoff work at the completion blocked gate, so a plainly non-mechanical handoff does not also need discussing first). Reserve Discussion for genuine decisions: a `[Question]` with no default, including a missing required guide/project mapping; a `[Tradeoff]`; an ambiguous implement-vs-handoff call; or a finding that the map itself is wrong (decision: ask for a map change). A missing mapping remains an open Discussion item and blocks Code Changes until the supervisor or owning authority supplies it. So a new-app baseline, or a run whose only non-mechanical findings are clear-cut handoffs, often leaves Discussion empty.
+Resolve decisions here. Ordinary code-to-target deviations follow *Finding disposition*. Sources that conflict on something the work depends on earn a Discussion item, as does a failing check on something this task did not change. Do not pick a side; say what you found and recommend. Any other finding whose disposition is clear needs no discussion item — it goes straight into Code Changes when that stage runs: a UI-map-owned finding as `implement`/`placeholder` in Build or `planned` in Plan, and a **clear-cut handoff as `handoff`** (the supervisor weighs in on handoff work at the completion blocked gate, so a plainly non-mechanical handoff needs no discussion first). Otherwise reserve Discussion for genuine decisions: a `[Question]` with no default, including a missing required guide/project mapping; a `[Tradeoff]`; an ambiguous implement-vs-handoff call; or a finding that the map itself is wrong (decision: ask for a map change). A missing mapping remains an open Discussion item and blocks Code Changes until the supervisor or owning authority supplies it. So a new-app baseline, or a run whose only non-mechanical findings are clear-cut handoffs, often leaves Discussion empty.
 
 ### Item format
 

@@ -2,7 +2,7 @@ Managed-By: skai
 Managed-Id: guide.ui-map-architecture
 Managed-Source: Guides/UIMap/ui-map-architecture.md
 Managed-Adapter: repo-source
-Managed-Updated-At: 2026-11-18
+Managed-Updated-At: 2026-11-26
 
 # UI Map Architecture
 
@@ -170,7 +170,9 @@ Open items use one format:
 
 The agent always takes a position: every item carries a recommendation, and a Tradeoff names which option it recommends. When a decision's resolution differs across the items it affects, expand it into a sub-list **bucketed by proposed resolution** — one bucket per resolution, the affected items under it — so the supervisor can confirm or override per bucket. When all items share one resolution, state it once with a count; do not repeat it per item.
 
-**When a choice becomes a discussion item.** The agent always takes a position, so "discussion needed" is not "I can't decide" — it is "the supervisor should consciously confirm this one." Raise a choice as a `D#` item only when it is **both**:
+Sources that conflict on something the work depends on earn a Discussion item, as does a failing check on something this task did not change. Do not pick a side; say what you found and recommend.
+
+**When a choice becomes a discussion item.** The agent always takes a position, so "discussion needed" is not "I can't decide" — it is "the supervisor should consciously confirm this one." Raise any other choice as a `D#` item only if **both**:
 
 - **Unforced** — the design, a UI Map convention, or clear ownership doesn't settle it; your pick is a genuine judgment call among options that each fit, not a reading of what's shown. (Tell: an honest justification of "A fits, though B would too" is unforced; "the design shows a sheet" or "a transient overlay is conventionally a sheet" is forced.)
 - **Material** — picking differently reshapes the map: a different route container (nav vs. modal), different nesting, or a different domain — not a cosmetic attribute (a sheet's style, a note, a name).
@@ -187,13 +189,13 @@ Use `###` subsections only for actual Discussion topics: one or more `D#` items,
 
 **Drafting:**
 
-- *Baseline map* — summarize the Goal and Inputs, then encode the map the inputs describe, seeding Discussion only for the choices that meet the bar above. If the input directly names the app structure, feature areas, screens, and route relationships, encode that structure without asking the supervisor to approve the straightforward translation; the rendered preview is the review surface for feedback.
+- *Baseline map* — summarize the Goal and Inputs, then encode the map the inputs describe, seeding Discussion only as the rules above say. If the input directly names the app structure, feature areas, screens, and route relationships, encode that structure without asking the supervisor to approve the straightforward translation; the rendered preview is the review surface for feedback.
 - *Scoped map change* — summarize the active scope and current map context, then seed Discussion only for decisions needed to express that map change.
 - *Reopen* — summarize the new input and its evidence in Goal/Inputs. Input that is coherent and fully specified — a map change the supervisor approved in implementation included — updates the provisional preview and drafts no *new* discussion items; seed one only when map representation requires a real decision. Retain the artifact's existing resolved items that still explain the current map or that a map change item cites (`D#`).
 - If the inputs fully specify the map, draft no new items. Use the empty Discussion state only when the section has no retained resolved items.
 - If the request drifts into app-code tasks, file moves, build steps, or implementation sequencing, record only the map fact that matters; leave execution details out of this artifact.
 
-**Route kind.** Read it from how the destination is actually presented when the design shows that — never from vague wording (see *Authoring a UI Map* in [`ui-map-guide.md`](ui-map-guide.md)). When the design doesn't show it, apply the bar above: pick the conventional default and surface it in the preview, and raise a discussion item only when the choice is also material — it changes the route container or the map's shape, not just the presentation style.
+**Route kind.** Read it from how the destination is actually presented when the design shows that — never from vague wording (see *Authoring a UI Map* in [`ui-map-guide.md`](ui-map-guide.md)). When the design doesn't show it, apply the Discussion rules above; where they call for a default, use the conventional one.
 
 **Display/data states are not structure.** Empty, populated, loading, and error are scene states, not separate scenes or `implements` variants — see *Authoring a UI Map* in [`ui-map-guide.md`](ui-map-guide.md). Capture them as notes, assumptions, or map TODOs when they matter to the discussion.
 
@@ -212,7 +214,7 @@ Add or update `## Provisional preview` in `ui-map-architecture.md` with paths to
 
 The proposed map reflects the agent's current proposals and any resolved decisions. It is a discussion aid, not approval. Open discussion items remain the source of truth for unresolved decisions. When the supervisor changes direction, update the proposed map to match the current proposal state before the next gate when tooling allows.
 
-The proposed map is YAML-first. Do not investigate render tooling before the artifact exists. If there is not enough concrete structure to produce a useful render, say so in `## Provisional preview`. Before a gate, check the proposed map for map-validity choices the renderer cannot infer: reused scenes with more than one inbound route need a visual home, and every modal destination needs an agreed `modal_style` from the declared vocabulary. Resolve such choices by the bar above: default when the map is obvious, raise a discussion item only when the choice is unforced and material. Once `proposed-ui-map.yaml` exists and has enough structure to review, attempt to render it before the next gate: use any project-specific override first; otherwise use the default SKAI renderer's change package command from [`ui-map-guide.md`](ui-map-guide.md). If the render is not produced, the artifact and gate response must state the concrete reason — missing SKAI root, missing runtime dependency, renderer failure, invalid YAML, not useful yet, or another specific blocker. Do not leave render status as merely pending, and do not invent a non-SKAI render command.
+The proposed map is YAML-first. Do not investigate render tooling before the artifact exists. If there is not enough concrete structure to produce a useful render, say so in `## Provisional preview`. Before a gate, check the proposed map for map-validity choices the renderer cannot infer: reused scenes with more than one inbound route need a visual home, and every modal destination needs an agreed `modal_style` from the declared vocabulary. Apply the Discussion rules above to these choices. Once `proposed-ui-map.yaml` exists and has enough structure to review, attempt to render it before the next gate: use any project-specific override first; otherwise use the default SKAI renderer's change package command from [`ui-map-guide.md`](ui-map-guide.md). If the render is not produced, the artifact and gate response must state the concrete reason — missing SKAI root, missing runtime dependency, renderer failure, invalid YAML, not useful yet, or another specific blocker. Do not leave render status as merely pending, and do not invent a non-SKAI render command.
 
 **Structural self-check before gating.** The renderer validates schema and semantics but not the authoring conventions — a non-collapsed single-root domain or a flattened scene renders fine. Before each gate, check the provisional against *Authoring a UI Map* in [`ui-map-guide.md`](ui-map-guide.md): single-root domains collapsed, non-root scenes nested under the route that reaches them, reused scenes with one home and a `primary_parent`, `common:` only for domain-agnostic scenes, and every section the supervisor reads consistent with the current proposed map — notes and assumptions describe nothing superseded, no now-resolved decision is still called `pending`, `open`, or `unresolved`, and on a reopen the inherited `## Map Changes` and `## Deferrals` — which describe the prior pass — are marked pending re-derivation (a first line `Pending re-derivation.` under each heading; the renderer then skips its entry check) rather than left reading as current. Fix the artifact before gating — the gate presents what the supervisor reviews.
 

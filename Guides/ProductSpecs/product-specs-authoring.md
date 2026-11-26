@@ -2,7 +2,7 @@ Managed-By: skai
 Managed-Id: guide.product-specs-authoring
 Managed-Source: Guides/ProductSpecs/product-specs-authoring.md
 Managed-Adapter: repo-source
-Managed-Updated-At: 2026-11-11
+Managed-Updated-At: 2026-11-26
 
 # Product Specs Authoring
 
@@ -104,12 +104,12 @@ Workflow-specific gate notes:
   - Blocked: `⏳ GATE: Blocked: <N> open items in Discussion. Resolve them and I finish the package.`
   - Planned: `⏳ GATE: Next: Discussion complete<; N open gaps carried>. Say "next" to close the discussion; I then finish the package for your review.`
   Before the planned gate, run the **pre-gate pass** once (also under `auto`, which bypasses
-  only the gate): the tool's `validate` over the drafts projected on the base (what
-  blocks is the catalog guide's), then `check-changes` on `## Requirement Changes`, then promotion's
+  only the gate): `validate` over the drafts projected on the base (read every
+  diagnostic, `note:` lines included), then `check-changes` on `## Requirement Changes`, then promotion's
   `C1`–`C5` in [`product-specs-promotion.md`](product-specs-promotion.md), enumerated only there.
   One evidence line per check under `## Verification`,
   in promotion's evidence form; a check with no line has not run. Stop at `C5`: `C6`–`C8` are
-  promotion's. Fix the artifact before the gate so the supervisor reviews it.
+  promotion's. Fix failures in changed content before the gate.
 
 Workflow-specific blocked gates:
 - Inputs are too contradictory or incomplete to draft a subject.
@@ -201,9 +201,8 @@ confirmed: read designs and the subject's code, write requirements from product 
 structure, and record uncertainties in Discussion. Externally unobservable states are not behavior.
 Never interrupt drafting for decisions: the gate comes once, after the last subject.
 
-When sources disagree or observed behavior may be defective, identify the intended contract and existing
-coverage; bring unresolved intent to Discussion with a recommendation. Never add requirements to
-enumerate instances of an already-covered bug.
+When sources conflict or observed behavior may be defective, first identify the intended contract and
+existing coverage. Never add requirements to enumerate instances of an already-covered bug.
 
 ### Working a scoped change
 
@@ -230,9 +229,9 @@ A gap on an input you rely on, or an item of yours that cannot be resolved becau
 
 ### What earns an item
 
-What the supervisor must settle: conflicting sources, apparent defects, undefined
-boundaries, placement or scope choices beyond your authority, implemented behavior absent from
-designs, the inventory's new or changed concepts. Draft settled behavior and your own authorized
+What the supervisor must settle: apparent defects, undefined boundaries, placement or scope
+choices beyond your authority, implemented behavior absent from designs, the inventory's new or
+changed concepts. Sources that conflict on something the work depends on earn a Discussion item, as does a failing check on something this task did not change. Do not pick a side; say what you found and recommend. Draft settled behavior and your own authorized
 choices directly; assumptions record what is taken as given.
 
 With no items, Discussion is one sentence saying nothing waits on the supervisor and which inputs

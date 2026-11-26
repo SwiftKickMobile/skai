@@ -2,7 +2,7 @@ Managed-By: skai
 Managed-Id: guide.product-specs-catalog
 Managed-Source: Guides/ProductSpecs/product-specs-catalog.md
 Managed-Adapter: repo-source
-Managed-Updated-At: 2026-11-18
+Managed-Updated-At: 2026-11-26
 
 # Product Specs Catalog
 
@@ -21,8 +21,7 @@ a workflow.
 [`product-specs-authoring.md`](product-specs-authoring.md) drafts into a change package;
 [`product-specs-promotion.md`](product-specs-promotion.md) writes the catalog. Dev specs implementation
 may update or remove known-difference notes after verified fixes; other text and IDs are
-read-only. Rules bind new or changed content: a defect in an untouched canonical
-file never blocks a package; a package against the base fixes it ([`change-requests.md`](../Core/change-requests.md)); release migrations are separate.
+read-only. Rules bind new or changed content; release migrations are separate.
 
 The catalog holds behavior that survives a future rewrite. A constraint that exists only for the
 duration of one change — migration steps, refactor decisions, intermediate constructs — belongs in

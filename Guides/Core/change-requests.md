@@ -2,7 +2,7 @@ Managed-By: skai
 Managed-Id: guide.change-requests
 Managed-Source: Guides/Core/change-requests.md
 Managed-Adapter: repo-source
-Managed-Updated-At: 2026-11-11
+Managed-Updated-At: 2026-11-26
 
 # Change Requests
 
@@ -12,7 +12,7 @@ Read for any base or request.
 
 1. **Packages author against a base, their first input.** A change's package (`skai/changes/<change-id>/<type>/`) or a request's sub-package builds on the nearest package of its type above it, else production.
 2. **A request is a folder `CR-<id>/` with one sub-package per type it changes,** each in its type's layout with only files it changes. It sits in its parent's `changes/` until promoted; the parent is the change or, against a request, that request (`skai/changes/<change-id>/changes/CR-01/changes/CR-01-01/`). IDs are the parent's next free two digits across its open and promoted requests, whatever their types, after the parent's ID when nested. A type kept in another repository uses the same path there.
-3. **When the supervisor's words don't say whether work is a request, ask before creating or reopening anything.** For a request, reopen an open one for the same work, named or in context, never a promoted one; else file a new one. A base defect goes to an open package for it or starts one against the base.
+3. **When the supervisor's words don't say whether work is a request, ask before creating or reopening anything.** For a request, reopen an open one for the same work, named or in context, never a promoted one; else file a new one.
 4. **Promotion folds a sub-package into its base, then moves it to its parent's `promoted/`, or, into production, under `skai/promoted/<change-id>/`; with it go the promoted sub-packages folded into it, paths kept.** A request's sub-packages promote together unless the supervisor asks otherwise; its other types stay. When a request's last sub-package moves, its open requests move to its parent's `changes/`, IDs kept (`changes/CR-01/changes/CR-01-01/` becomes `changes/CR-01-01/`), first inputs repointed to new bases. Type guides fold drafts or frames. Into a package:
    1. The request's drafts overwrite the base's, file by file; append the request's change items at the base's next IDs, reason and source kept, ending `; Change request: CR-01 <id>`; link to the request its bare `D<n>` in its drafts and appended items (`[D5][CR-01 D5]`, per 5.1).
    2. Check off items the request decided (5.3) where they live: Decision `<decision> (CR-01)`, no Gap line or marker; log there `- D12 decided — <decision> (CR-01)`.

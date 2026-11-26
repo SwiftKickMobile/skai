@@ -348,7 +348,7 @@ requirement text and IDs remain unchanged.
 **Phases:**
 
 1. **Promotion checks.** Agent screens the package for readiness, then writes an unchecked checklist covering ID stability, prefix collisions, cross-reference resolution, writing style, catalog traversability, and destination link preparation, followed by the canonical write (C7) and package archival (C8). Gate: supervisor reviews what will become canon.
-2. **Execute.** Agent runs each check in order, records evidence, writes the catalog, then moves the product specs package to its promoted path and repairs references. An archival failure resumes only that step; the canonical write is not repeated. A failing verifying check blocks and returns the package to authoring -- promotion never rewrites a requirement's prose. When the catalog itself is the problem, the agent raises a change request instead.
+2. **Execute.** Agent runs each check in order, records evidence, writes the catalog, then moves the product specs package to its promoted path and repairs references. An archival failure resumes only that step; the canonical write is not repeated. A failing verifying check blocks and returns the package to authoring -- promotion never rewrites a requirement's prose.
 
 ### Design authoring (skill `skai-design-authoring`)
 
@@ -419,7 +419,7 @@ Write an approved design-spec package into the canonical specs and archive it to
 **Phases:**
 
 1. **Promotion checks.** Agent screens the package for readiness, then writes an unchecked checklist: the ten verification checks, destination link preparation, the write, archival. Gate: supervisor reviews what will become canon.
-2. **Execute.** Agent runs the checks with evidence, writes the specs, moves the package to its promoted path and repairs references. A failing check returns the package to authoring; when the existing specs are the problem, the agent starts a package against them instead.
+2. **Execute.** Agent runs the checks with evidence, writes the specs, moves the package to its promoted path and repairs references. A failing check returns the package to authoring.
 
 ### Unit testing (skill `skai-unit-testing`)
 

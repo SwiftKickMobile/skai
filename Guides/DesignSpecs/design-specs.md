@@ -2,7 +2,7 @@ Managed-By: skai
 Managed-Id: guide.design-specs
 Managed-Source: Guides/DesignSpecs/design-specs.md
 Managed-Adapter: repo-source
-Managed-Updated-At: 2026-11-18
+Managed-Updated-At: 2026-11-26
 
 # Design Specs
 
@@ -19,11 +19,8 @@ tables, known differences, links, IDs and anchors, glossary and index form, the 
 never restated. [`design-specs-authoring.md`](design-specs-authoring.md) drafts;
 [`design-specs-promotion.md`](design-specs-promotion.md) promotes.
 
-**Inspect changed items and every touched file whole; block only on what this package changed.**
-A pre-existing fault in unchanged content, held file or not, starts a package against the
-base ([`change-requests.md`](../Core/change-requests.md)); only a contradiction that would make
-the write inconsistent blocks. `validate` faults in held files and conflicts the projection
-introduces always block. Dev specs implementation may update or remove
+**Inspect changed items and every touched file whole.** `validate` faults in held files and
+conflicts the projection introduces always block. Dev specs implementation may update or remove
 known-difference notes after verified fixes; spec text and IDs are otherwise read-only.
 
 ### What Belongs Here
@@ -203,7 +200,7 @@ of the change.
 
 Before authoring's Discussion gate advances and before promotion writes, run the spec tool's
 `validate` over the drafts projected on canon: a fault in a file the package holds, or a conflict
-the projection introduces, blocks; a fault in an untouched canonical file is reported and starts a package against the base. Then these ten checks, enumerated only here, over the scope in *Purpose*.
+the projection introduces, blocks. Read every diagnostic, `note:` lines included. Then these ten checks, enumerated only here, over the scope in *Purpose*.
 
 - `V1 Restatement` — requirement-citing binding prose adds a screen binding beyond the cited
   requirement. Orientation and routing are `V9`'s.

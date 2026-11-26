@@ -2,7 +2,7 @@ Managed-By: skai
 Managed-Id: guide.product-specs-promotion
 Managed-Source: Guides/ProductSpecs/product-specs-promotion.md
 Managed-Adapter: repo-source
-Managed-Updated-At: 2026-11-11
+Managed-Updated-At: 2026-11-26
 
 # Product Specs Promotion
 
@@ -12,7 +12,7 @@ Print `📖 SKAI guide: product-specs-promotion` now, as a line of its own. Read
 
 Fold the approved package into its **base** per [`change-requests.md`](../Core/change-requests.md). Only promotion writes contracts except verified
 dev specs known-difference cleanup. Validate text, prepare destination links and preserve prose,
-IDs, notes and drafts. Return package wording defects to authoring; base defects start a package against it.
+IDs, notes and drafts. Return package wording defects to authoring.
 
 In chat, link requirement and Discussion IDs to their exact targets (real anchors or verified file/line links).
 
@@ -59,7 +59,7 @@ Planned gates are this workflow's expected review points. At each:
 
 In a planned gate, `<what happens after your response>` describes the agent's action after supervisor advance intent. For a non-standard gate, describe the exact supervisor response or handoff needed to resume.
 
-For an unexpected blocker, use the blocked gate line and STOP until the supervisor resolves it.
+For an unexpected blocker, use the blocked gate line and STOP until the supervisor resolves it. Sources that conflict on something the work depends on are a blocker, as is a failing check on something this task did not change. Do not pick a side; STOP at a blocked gate, saying what you found.
 
 Workflow-specific gate notes:
 - Promotion Checks is the sole review, after readiness and before the base changes. `next` executes checks, writes the base and archives the package. Summarize destination
@@ -67,10 +67,9 @@ Workflow-specific gate notes:
   - `⏳ GATE: Next: Write <N> requirements into <paths>. Say "next" or what to change.`
 
 Workflow-specific blocked gates:
-- A readiness failure, a `C1`–`C5` failure or requested draft edits return the package to
-  authoring; record the cause; use:
+- Except for conflicts above, readiness or `C1`–`C5` failures and requested draft edits return
+  to authoring; record the cause; use:
   `⏳ GATE: Blocked: <what failed, in words> (<C# | readiness condition | requested wording>). I am reopening the package to fix it, then promotion runs again.`
-- A base contradiction that would make the write inconsistent takes the standard blocked gate; a package against the base fixes it.
 - An archive collision, inaccessible references or an archival failure use the standard blocked
   gate; recovery follows *Archive the package*.
 
@@ -123,25 +122,25 @@ overwrite or merge destinations.
 
 ### Readiness screen
 
-Run `validate <catalog root> <drafts>`, `check-changes` and `render`;
+Run `validate <catalog root> <drafts>` (read every diagnostic, `note:` lines included), `check-changes` and `render`;
 then verify before writing `## Promotion Checks`:
 
 1. Into production: the change holds no other open `product-specs/` request part, and the package and the change's promoted ones, at any depth,
    hold no open `- [ ]` item in `## Discussion` or gap ([`known-gaps.md`](../Core/known-gaps.md)).
 2. `validate` reports no fault in a file the package holds and no conflict the projection
-   introduces; a fault already in an untouched base file never blocks: start a package against the base.
+   introduces.
 3. `check-changes` passes: every change has a `## Requirement Changes` entry or Touches line at the
    artifacts guide's grain, with the right operation; no entry names an unchanged or absent target.
 4. Every modified or retired ID or glossary entry has its sweep under `## Verification`.
 5. Apply outcomes for non-base inputs its decisions changed ([`change-requests.md`](../Core/change-requests.md) rule 8), now and at the base write.
 
-Record failures in `## Evidence`, not checks, and return to authoring. Pending outcomes (5) and open request parts (1) are not failures: record them there; name them at the failure's gate, or at the standard blocked gate if none.
+Record failures in `## Evidence`, not checks; follow *Gates*. Pending outcomes (5) and open request parts (1) are not failures: record them there; name them at the failure's gate, or at the standard blocked gate if none.
 
 ## Promotion Checks
 
 Write one `- [ ] C<n> <identity>` item per check, all unchecked, in execution order.
 
-Verify changed content at its projected base location; unchanged content never blocks. Use readiness output as evidence for tool-covered checks; inspect the rest.
+Verify changed content at its projected base location. Use readiness output as evidence for tool-covered checks; inspect the rest.
 
 - `C1 IDs are append-only` — every rewritten-file ID remains in its draft, heading its base promise.
   `validate` names duplicate or revived IDs; `check-changes` names items missing without retire
@@ -178,7 +177,7 @@ Verify changed content at its projected base location; unchanged content never b
 ```markdown
 ## Evidence
 
-[evidence: C1; the 9 requirements each head their own promise, none renumbered; check-changes and validate over the projection: 0 issues, 1 note outside it]
+[evidence: C1; the 9 requirements each head their own promise, none renumbered; check-changes and validate over the projection: 0 diagnostics]
 [evidence: C2; both touched files are already listed in features/_features.md, none new; the prefix on each line]
 [evidence: C3; every citation reaches the ID it means; validate: every link defined and used; the 6 citations in REMIND-04/06/09; expiry-fix names its issue]
 [evidence: C4; REMIND-04/06/09 and glossary `Expiry window` against the writing rules; FAILED: REMIND-06 says how the timer is implemented, not what the user sees; output: skai/changes/reminder-expiry/product-specs/evidence/promotion-run1-c4.md]
@@ -197,7 +196,7 @@ The result leads; then the repeatable inputs and what was found or changed:
 ```
 [evidence: C5; index and glossary route to the right requirements: features/_features.md names expiry/dismissal; Pending reminder/Expiry window point to REMIND-04/09; validate: every term linked; no unnumbered behavioral claims]
 [evidence: C6; NOTE-04's link now points at its base location with the same target: ../domains/note.md#note-04; notes retained]
-[evidence: C7; 9 requirements written to features/reminders.md, features/_features.md, glossary.md, clean of markers and Discussion citations (grep -E '\[D[0-9]+\]|- \[[ x]\]|🟡': nothing); destination links resolve; REMIND-07 retirement and notes retained; validate skai/product-specs: nothing beyond readiness's 1 note]
+[evidence: C7; 9 requirements written to features/reminders.md, features/_features.md, glossary.md, clean of markers and Discussion citations (grep -E '\[D[0-9]+\]|- \[[ x]\]|🟡': nothing); destination links resolve; REMIND-07 retirement and notes retained; validate skai/product-specs: 0 diagnostics]
 ```
 
 Persist/link full failure output at unique run/check paths; never overwrite it in later runs.
