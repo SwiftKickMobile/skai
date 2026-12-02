@@ -13,8 +13,10 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import tokenize
 import unittest
 import importlib.util
+import io
 
 ROOT = Path(__file__).resolve().parents[4]
 TOOL = ROOT / "Bin/spec-tool.py"
@@ -881,10 +883,180 @@ class Writers(unittest.TestCase):
         code, lines = run("validate", "old-shape", fixtures=self.copy)
         self.assertEqual(code, 0, lines)
         self.assertEqual(issues(lines), [])
+        digits = (self.copy / "old-shape/features/w3-sync.md").read_text()
+        self.assertEqual(re.findall(r"^#+ W3-\d+$", digits, re.M), ["### W3-01", "### W3-02"], "a prefix may hold digits")
+        self.assertIn("([W3-02-01])", digits)
+        self.assertIn("([REMIND-02-01])", (self.copy / "old-shape/glossary.md").read_text(), "a dotted citation in an old glossary entry is re-dashed on the first run")
         before = {p: p.read_bytes() for p in (self.copy / "old-shape").rglob("*.md")}
         code, lines = run("convert", "old-shape", fixtures=self.copy)
         self.assertEqual(code, 0, lines)
         self.assertEqual({p: p.read_bytes() for p in (self.copy / "old-shape").rglob("*.md")}, before)
+
+    def test_no_fstring_needs_a_newer_python_than_the_tools_declare(self):
+        # before Python 3.12 an f-string expression may hold neither a backslash nor the f-string's own quotes; an older Python fails the parse itself
+        for script in sorted((ROOT / "Bin").glob("*.py")):
+            source, quotes, found = script.read_text(encoding="utf-8"), [], []
+            compile(source, str(script), "exec")
+            for token in tokenize.generate_tokens(io.StringIO(source).readline):
+                kind = tokenize.tok_name[token.type]
+                if quotes and kind not in ("FSTRING_MIDDLE", "FSTRING_END") and ("\\" in token.string or quotes[-1] in token.string):
+                    found.append(token.start[0])
+                if kind == "FSTRING_START":
+                    quotes.append(token.string.lstrip("rRfFbBtT"))
+                elif kind == "FSTRING_END":
+                    quotes.pop()
+            self.assertEqual(found, [], f"{script.name}: f-string expressions that need Python 3.12, by line")
+
+    def test_a_table_under_a_nested_rule_is_that_rules(self):
+        spec = importlib.util.spec_from_file_location("st", TOOL); st = importlib.util.module_from_spec(spec); spec.loader.exec_module(st)
+        def rules(cell):
+            path = self.copy / "nested-table.md"
+            path.write_text("# Reminders\n\nIntro.\n\n### REMIND-01\nA reminder has a state.\n\n"
+                            "- **01** A reminder repeats.\n  | Every | Gap |\n  | --- | --- |\n  | day | 1 |\n"
+                            "  - **01** A repeat can be skipped.\n    | Skip | Effect |\n    | --- | --- |\n    | once | " + cell + " |\n")
+            return st.parse(path).items[0].rules
+        old, new = rules("next repeat"), rules("next two repeats")
+        self.assertEqual((len(new[0].tables), len(new[0].children[0].tables)), (1, 1), "each rule keeps the table indented under it")
+        self.assertEqual([st.rule_status(old[0], new[0]), st.rule_status(old[0].children[0], new[0].children[0])], ["unchanged", "modified"],
+                         "a change in a nested rule's table is the nested rule's")
+
+    def test_item_ids_take_digits_after_the_first_letter_of_a_prefix_part(self):
+        spec = importlib.util.spec_from_file_location("st", TOOL); st = importlib.util.module_from_spec(spec); spec.loader.exec_module(st)
+        for iid in ("REMIND-01", "A11Y-01", "W3-12", "UI-A11Y-01", "UI-DEFAULT-FOLDER-100", "A-B-01"):
+            self.assertRegex(iid, rf"^(?:{st.ID_RE})$")
+        for text in ("X-01", "D01", "01-01", "A11Y-1", "a11y-01", "REMIND-01-01"):
+            self.assertNotRegex(text, rf"^(?:{st.ID_RE})$")
+        self.assertEqual(st.rule_parent("A11Y-02-03"), "A11Y-02", "a rule's number is never read as part of the prefix")
+        self.assertEqual(st.target_identity("../a.md#a11y-02"), st.target_identity("../b.md#a11y-02"))
+        self.assertNotEqual(st.target_identity("../a.md#part-2-02"), st.target_identity("../b.md#part-2-02"), "a heading belongs to its document")
+
+    def test_a_digit_prefix_item_left_in_the_old_shape_is_reported(self):
+        code, lines = run("validate", "old-shape", fixtures=self.copy)
+        self.assertNotEqual(code, 0)
+        self.assertTrue(any("w3-sync.md" in i and "must not carry an ID" in i for i in issues(lines)), lines)
+
+    def test_links_to_headings_resolve_as_github_anchors_them(self):
+        (self.copy / "known-issues.md").write_text("# Known issues\n\n## ISSUE-02 — Reminders don't fire: `quiet_hours` & [more](x.md)\n\n## Again\n\n## Again\n")
+        note = self.copy / "old-shape/features/reminders.md"
+        run("convert", "old-shape", fixtures=self.copy)
+        text = note.read_text()
+        for frag, resolves in (("issue-02--reminders-dont-fire-quiet_hours--more", True), ("again-1", True), ("again-2", False),
+                               ("issue-02-reminders-dont-fire", False)):
+            note.write_text(text.replace("Quiet hours silence reminders.", "[Quiet hours][known] silence reminders.") + f"[known]: ../../known-issues.md#{frag}\n")
+            code, lines = run("validate", "old-shape", fixtures=self.copy)
+            found = [i for i in issues(lines) if "known-issues.md" in i]
+            self.assertEqual(found == [], resolves, (frag, lines))
+
+    def file_link_catalog(self, sentence, *definitions):
+        """A catalog where 'Reminder' is a term and reminders.md a file; returns the file whose intro holds the sentence."""
+        root = self.copy / "file-links"
+        for name, text in {"glossary.md": "# Glossary\n\n### Reminder\nA prompt that comes due ([REMIND-01]).\n\n[REMIND-01]: domains/reminders.md#remind-01\n",
+                           "domains/reminders.md": "# Reminders\n\nWhat a prompt is.\n\n### REMIND-01\nA reminder comes due once.\n",
+                           "domains/notes.md": f"# Notes\n\n{sentence}\n\n### NOTE-01\nA note holds text.\n\n" + "".join(f"{d}\n" for d in definitions)}.items():
+            (root / name).parent.mkdir(parents=True, exist_ok=True)
+            (root / name).write_text(text)
+        return root / "domains/notes.md"
+
+    def test_a_link_labeled_with_a_file_name_is_not_a_use_of_a_term(self):
+        for label, target in (("reminders.md", "reminders.md"), ("domains/reminders.md", "../domains/reminders.md")):
+            note = self.file_link_catalog(f"How a note prompts is in [{label}]: and, again, ([{label}]).", f"[{label}]: {target}")
+            code, lines = run("validate", "file-links", fixtures=self.copy)
+            self.assertEqual((code, issues(lines)), (0, []), label)
+            before = note.read_bytes()
+            for command in ("link-terms", "convert"):
+                run(command, "file-links", fixtures=self.copy)
+                self.assertEqual(note.read_bytes(), before, f"{command} leaves [{label}] alone")
+        note = self.file_link_catalog("How a reminder shows is in [reminders.md].", "[reminders.md]: reminders.md")
+        run("link-terms", "file-links", fixtures=self.copy)
+        self.assertIn("How a [reminder][g-reminder] shows is in [reminders.md].", note.read_text(), "a term beside the link still counts")
+        self.file_link_catalog("How a note prompts is in [reminders].", "[reminders]: reminders.md")
+        code, lines = run("validate", "file-links", fixtures=self.copy)
+        self.assertTrue(any("unlinked use of glossary term 'Reminder'" in i for i in issues(lines)), "only a file-name label is exempt")
+        self.file_link_catalog("How a note prompts is in reminders.md.")
+        code, lines = run("validate", "file-links", fixtures=self.copy)
+        self.assertTrue(any("unlinked use of glossary term 'Reminder'" in i for i in issues(lines)), "a bare file name is not a link")
+
+    def test_a_file_name_label_names_the_file_it_points_at(self):
+        for label, target, right in (("reminders.md", "reminders.md", True), ("domains/reminders.md", "../domains/reminders.md", True),
+                                     ("reminders.md", "https://example.com/a", True), ("notes.md", "reminders.md", False),
+                                     ("ders.md", "reminders.md", False), ("reminders.md", "reminders.md#remind-01", False)):
+            self.file_link_catalog(f"How a note prompts is in [{label}].", f"[{label}]: {target}")
+            code, lines = run("validate", "file-links", fixtures=self.copy)
+            found = [i for i in issues(lines) if "labeled" in i]
+            self.assertEqual(found == [], right, (label, target, lines))
+
+    def nested_terms_catalog(self, sentence, *definitions):
+        """A catalog where 'Reminder' is also part of 'Overdue reminder' and 'Reminder log'; returns
+        the file whose intro holds the sentence and the file whose item governs 'Reminder log'."""
+        root = self.copy / "nested-terms"
+        for name, text in {"glossary.md": "# Glossary\n\n### Overdue reminder\nOne past due ([REMIND-01]).\n\n### Reminder\nA prompt that comes due ([REMIND-01]).\n\n"
+                                          "### Reminder log\nWhat came due ([LOG-01]).\n\n[LOG-01]: log.md#log-01\n[REMIND-01]: reminders.md#remind-01\n",
+                           "reminders.md": "# Prompts\n\nWhat a prompt is.\n\n### REMIND-01\nA reminder comes due once.\n",
+                           "log.md": "# Log\n\nWhat came due.\n\n### LOG-01\nThe reminder log lists each reminder.\n",
+                           "notes.md": f"# Notes\n\n{sentence}\n\n### NOTE-01\nA note holds text.\n\n" + "".join(f"{d}\n" for d in definitions)}.items():
+            root.mkdir(exist_ok=True)
+            (root / name).write_text(text)
+        return root / "notes.md", root / "log.md"
+
+    def test_a_term_inside_a_longer_term_is_not_linked_on_its_own(self):
+        for command in ("link-terms", "convert"):
+            note, log = self.nested_terms_catalog("Overdue reminders and a reminder fill the **reminder log**.")
+            run(command, "nested-terms", fixtures=self.copy)
+            self.assertIn("[Overdue reminders][g-overdue-reminder] and a [reminder][g-reminder] fill the **[reminder log][g-reminder-log]**.", note.read_text())
+            self.assertIn("The reminder log lists each [reminder][g-reminder].", log.read_text(), "nor in the longer term's own item")
+            code, lines = run("validate", "nested-terms", fixtures=self.copy)
+            self.assertEqual((code, issues(lines)), (0, []))
+
+    def test_a_link_on_part_of_a_longer_term_is_reported_and_replaced(self):
+        definition = "[g-reminder]: glossary.md#reminder"
+        for sentence, whole, kept in (("The [reminder][g-reminder] log shows it.", "The [reminder log][g-reminder-log] shows it.", False),
+                                      ("Overdue [reminders][g-reminder] and a [reminder][g-reminder].", "[Overdue reminders][g-overdue-reminder] and a [reminder][g-reminder].", True)):
+            note, log = self.nested_terms_catalog(sentence, definition)
+            log.write_text("# Log\n\nWhat came due.\n\n### LOG-01\nThe [reminder][g-reminder] log.\n\n" + definition + "\n")  # its own item is exempt
+            code, lines = run("validate", "nested-terms", fixtures=self.copy)
+            found = [i for i in issues(lines) if "only some of its words are linked" in i]
+            self.assertTrue(len(found) == 1 and "notes.md:3" in found[0], lines)
+            run("link-terms", "nested-terms", fixtures=self.copy)
+            text = note.read_text()
+            self.assertIn(whole, text)
+            self.assertEqual(definition in text, kept, "a definition nothing uses any more goes")
+            code, lines = run("validate", "nested-terms", fixtures=self.copy)
+            self.assertFalse(any("notes.md" in i for i in issues(lines)), lines)
+            run("link-terms", "nested-terms", fixtures=self.copy)
+            self.assertEqual(note.read_text(), text, "idempotent")
+
+    def test_a_term_broken_across_lines_is_reported_and_linked_in_place(self):
+        note, log = self.nested_terms_catalog("Each overdue\nreminder fills the reminder\nlog; a reminder\n\nlog is two paragraphs.")
+        code, lines = run("validate", "nested-terms", fixtures=self.copy)
+        found = sorted(i.split(": ", 1)[1] for i in issues(lines) if "notes.md" in i)
+        self.assertEqual(found, ["unlinked use of glossary term 'Overdue reminder'", "unlinked use of glossary term 'Reminder log'",
+                                 "unlinked use of glossary term 'Reminder'"], lines)  # a paragraph break ends a term
+        self.assertTrue(any("notes.md:3: unlinked use of glossary term 'Overdue reminder'" in i for i in issues(lines)), "reported where the term starts")
+        run("link-terms", "nested-terms", fixtures=self.copy)
+        text = note.read_text()
+        self.assertIn("Each [overdue\nreminder][g-overdue-reminder] fills the [reminder\nlog][g-reminder-log]; a [reminder][g-reminder]\n\nlog is two paragraphs.", text, "the lines stay as they were")
+        code, lines = run("validate", "nested-terms", fixtures=self.copy)
+        self.assertFalse(any("notes.md" in i for i in issues(lines)), lines)
+        run("link-terms", "nested-terms", fixtures=self.copy)
+        self.assertEqual(note.read_text(), text, "idempotent")
+
+    def test_titles_and_sections_are_title_case(self):
+        root = self.copy / "title-case"
+        root.mkdir()
+        (root / "glossary.md").write_text("# Glossary\n\n## Shared terms\n\n### Note\nA text ([NOTE-01]).\n\n[NOTE-01]: notes.md#note-01\n")
+        for title, section, right in (("Notes of the Day", "Word Counts and Dates", True), ("Notes on iPhone (A11Y)", "Sync — 2026", True),
+                                      ("Note history", "Mentions", False), ("Notes", "Word counts", False)):
+            (root / "notes.md").write_text(f"# {title}\n\nWhat a [note][g-note] is.\n\n## {section}\n\n### NOTE-01\nA [note][g-note] holds text.\n\n[g-note]: glossary.md#note\n")
+            code, lines = run("validate", "title-case", fixtures=self.copy)
+            found = [i for i in issues(lines) if "notes.md" in i and "Title Case" in i]
+            self.assertEqual(found == [], right, (title, section, lines))
+        self.assertTrue(any("glossary.md:3: section 'Shared terms' should be Title Case" in i for i in issues(lines)), lines)
+
+    def test_a_link_reaching_past_a_term_keeps_its_words(self):
+        note, _ = self.nested_terms_catalog("The [daily reminder][g-reminder] log.", "[g-reminder]: glossary.md#reminder")
+        before = note.read_text()
+        run("link-terms", "nested-terms", fixtures=self.copy)
+        self.assertEqual(note.read_text(), before)
 
     def test_link_terms_rewrites_only_the_last_root(self):
         stale = self.copy / "link-terms/catalog/domains/stale.md"
