@@ -2,7 +2,7 @@ Managed-By: skai
 Managed-Id: guide.design-specs-authoring
 Managed-Source: Guides/DesignSpecs/design-specs-authoring.md
 Managed-Adapter: repo-source
-Managed-Updated-At: 2026-11-26
+Managed-Updated-At: 2026-12-01
 
 # Design Specs Authoring
 
@@ -11,7 +11,7 @@ Print `📖 SKAI guide: design-specs-authoring` now, as a line of its own. Read 
 ## Purpose
 
 Draft specs in a change package; settle supervisor questions; ready it to promote.
-Edit only the package and drafts. Before drafting, read [content rules/checks](design-specs.md);
+Edit only the package, drafts and input snapshots. Before drafting, read [content rules/checks](design-specs.md);
 [formats](design-specs-artifacts.md) owns packages, typed changes and requests;
 [shape/tool](../Core/spec-file-shape.md) owns file shape and the spec tool.
 
@@ -54,7 +54,7 @@ delete none. Restructure via `move` items; keep unmoved source content.
 ## Modes
 
 Infer from the base, never declaration: **Baseline** if nothing exists for the touched screens (all
-additions); otherwise **Scoped change**. In doubt, use Scoped change.
+additions); else **Scoped change**. In doubt, use Scoped change.
 
 ## Gates
 
@@ -135,6 +135,8 @@ links to drafts; specs carry no Discussion citations but a gap footnote's `D#`.
 
 Begin on explicit intent to write, backfill or audit specs, or a change request; prior conversation is context.
 
+`## Inputs` follows [`recording-inputs.md`](../Core/recording-inputs.md); read it before reading inputs.
+
 1. For first specs, follow [artifact hosting](../Core/artifact-hosting.md) and add the README link.
 2. Read [content rules](design-specs.md), existing specs, affected requirements and the design tool
    guide ([Figma](../Design/figma-designer-guide.md)).
@@ -165,22 +167,20 @@ footnoted with the item ID per the shape guide; link every item from Discussion'
 Unobserved platform/service differences are package Assumptions; write specs for every app.
 Only observed differences become known-difference notes.
 
-- Draft cited files first. Cite existing draft/canonical IDs, never predictions. For mutual
-  references, draft both, then revisit the first.
-- One author writes drafts. Research/review may be delegated, but returned text is input only.
+- Draft cited files first. Cite existing draft/canonical IDs, never predictions. For mutual references, draft both, then revisit the first.
+- One author writes drafts. Research/review may be delegated; returned text is input only.
 
 ### Working a Baseline
 
-- Before code, write the root product paragraph from the requirements root and design: organize
-  by product, not implementation.
+- Before code, write the root product paragraph from the requirements root and design: organize by product, not implementation.
 
 ### Working a Scoped Change
 
 Retain draft and canonical IDs. Apply
-[Modify vs. Retire](design-specs.md#modify-vs-retire); ambiguous calls need Discussion because they
-burn IDs and repoint citations. **Before modifying or retiring an ID or a glossary entry, run the
-tool's `references`** over the specs, the product
-catalog and the active packages and decide per citation whether it still holds: a spec citation
+[Modify vs. Retire](design-specs.md#modify-vs-retire); ambiguous calls need Discussion: they
+burn IDs and repoint citations. **Before modifying or retiring an ID or glossary entry, run the
+tool's `references`** over the specs, product
+catalog and active packages and decide per citation whether it still holds: a spec citation
 that does not is repaired by drafting its file; one in
 the product specs by *Requirements Gaps*; one in a dev spec or
 another package is not the author's to edit — name it in the sweep for its owner. Record the sweep
@@ -189,8 +189,8 @@ under `## Verification`. Moves preserve text; classify edits by that test.
 ### Design vs. App Differences
 
 For each confirmed backfill difference, recommend in Discussion: **design stands** (note the app's
-known difference with its tracking issue), or **app stands** (correct the drawing), directly for an
-unmanaged file, otherwise through a
+known difference with its tracking issue) or **app stands** (correct the drawing), directly for an
+unmanaged file, else through a
 [design package](../Design/design-authoring.md). For conflicting
 sources or suspected defects, establish the intended contract and bring one item, not one per
 instance.
@@ -204,9 +204,9 @@ above.
 
 ### Requirements Gaps
 
-Never quietly add a product guarantee or narrow one. The product specs change by the route
+Never quietly add or narrow a product guarantee. The product specs change by the route
 `change-requests.md` has the supervisor pick. Link the work in Discussion; draft per *Drafting*.
-Resolve it only on an applied outcome — keep, revise or remove the draft; unless removed, cite
+Resolve it only on an applied outcome: keep, revise or remove the draft; unless removed, cite
 the requirement's draft ID.
 
 ## Discussion
@@ -215,7 +215,7 @@ Group items under `###` topics, never in aggregator sections.
 
 Use `- [ ] D<n> [Kind] <summary>`, with Kind `[Question]`, `[Proposal]` or `[Tradeoff]`.
 Bold sub-bullet labels, without separators: **Concern** (required), **Proposal**, **Question**,
-**Options**, **Detail**, **Why**, **Gap** last for unchecked gaps (the placeholder alone, or "no placeholder"), **Decision**. Recommend when possible; Tradeoffs name
+**Options**, **Detail**, **Why**, **Gap** last for unchecked gaps (the placeholder alone or "no placeholder"), **Decision**. Recommend when possible; Tradeoffs name
 the preferred option and why. Reserve Questions for cases with no basis.
 
 A gap on an input you rely on, or an item of yours that cannot be resolved because something outside this work is not yet known, is handled per [`known-gaps.md`](../Core/known-gaps.md).
@@ -225,7 +225,7 @@ Name a frame, node or file only where the reader must go to it.
 ### What Earns an Item
 
 Sources that conflict on something the work depends on earn a Discussion item, as does a failing check on something this task did not change. Do not pick a side; say what you found and recommend. Otherwise, only supervisor-dependent spec changes: design/app differences, undrawn states, requirements gaps
-awaiting a decision, ambiguous modify/retire or placement calls, unresolved product intent, and audit
+awaiting a decision, ambiguous modify/retire or placement calls, unresolved product intent and audit
 failures. Draft settled behavior and your authorized choices directly; record givens as assumptions. A decision the
 supervisor supplies without an item is recorded as a checked item with its Decision line.
 
@@ -235,7 +235,7 @@ the drawing by product name.
 
 ### Resolution
 
-Follow the marker lifecycle in *Advance Intent*. Append Decision last, never into Concern. Remove resolved items nothing current cites or needs. For gaps, remove **Gap**; Decision names the outcome and whether the question was answered, the placeholder adopted or the item omitted. Keep at most one Decision: replace it and log `decided` on change. Only withdrawal without replacement reopens: remove Decision, uncheck, log `reopened`. End with append-only `## Decision Log`: `- <ID> decided|gap|reopened — <one line>` per state change; keep entries after item removal. Tools check log and items agree. For drawings, name the product-language drawing in Decision.
+Follow the marker lifecycle in *Advance Intent*. Append Decision last, never into Concern. Remove resolved items nothing current cites or needs. For gaps, remove **Gap**; Decision names the outcome and whether the question was answered, the placeholder adopted or the item omitted. Keep at most one Decision: replace it and log `decided` on change. Only withdrawal without replacement reopens: remove Decision, uncheck, log `reopened`. End with append-only `## Decision Log`: `- <ID> decided|gap|reopened — <one line>` per state change; keep entries after item removal. Tools check log and items agree. For drawings, Decision names the product-language drawing.
 Apply decisions differing from recommendations before continuing. If design stands, add the item's
 known-difference note. Maintain draft links.
 
@@ -243,9 +243,9 @@ known-difference note. Maintain draft links.
 
 Maintain `## Spec Changes` from the first draft, updating the base-to-drafts difference with each
 edit at [artifact formats](design-specs-artifacts.md)'s granularity, omitting spec text. Never defer
-past the gate: it supplies the page's change reasons and the pre-gate `check-changes` confirms it.
+past the gate: it supplies the page's change reasons and pre-gate `check-changes` confirms it.
 
-On reopen, reconcile the recomputed diff: retain matching `S#` items, a justification only while it still explains the current
+On reopen, reconcile the recomputed diff: retain matching `S#` items, a justification only while it still explains the
 difference; add new differences, remove vanished ones. Never reset the section.
 
 ## Completion

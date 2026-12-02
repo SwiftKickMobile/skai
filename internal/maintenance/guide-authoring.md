@@ -58,6 +58,7 @@ Checks:
 - Standalone "Progress Tracking" or "Emoji System" sections that redefine the canonical marker conventions (`- [ ]` / `🟡`).
 - A guide whose agent writes for a person missing the writing-style pointer sentence (grep `writing-style.md`; verbatim from `Guides/Core/process-flow.md` § Writing for people), or inlining style rules of its own.
 - A guide that should carry a conflict sentence (`Guides/Core/process-flow.md` § Blocked gates) missing it, carrying it twice, in the wrong form or place, shutting out its cases with an item filter, or restating it in other words nearby; any other guide carrying one (grep `Do not pick a side`).
+- A guide whose artifact lists under `## Inputs` what it was built from missing the inputs pointer sentence (grep `recording-inputs.md`; verbatim from `Guides/Core/process-flow.md` § Recording inputs), carrying it twice or after its first instruction to read inputs, or stating a form for `## Inputs` of its own.
 - An example or template of text a person reads that fails `writing-style.md`: a citation or source token standing for a reason, a proposal that is only an option letter or a name, identifiers or guide words doing the work of words, a gate or completion line that reports workflow state instead of what happens next.
 
 **Marker convention compliance:**

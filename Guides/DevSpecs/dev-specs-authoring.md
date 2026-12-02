@@ -2,7 +2,7 @@ Managed-By: skai
 Managed-Id: guide.dev-specs-authoring
 Managed-Source: Guides/DevSpecs/dev-specs-authoring.md
 Managed-Adapter: repo-source
-Managed-Updated-At: 2026-11-26
+Managed-Updated-At: 2026-12-01
 
 # Dev Specs Authoring
 
@@ -22,6 +22,7 @@ Everything you write for a person follows [`writing-style.md`](../Core/writing-s
 Start when the supervisor asks to design or author a dev spec. Input may be conversation, design,
 tickets, requirements, specifications, source code, or any combination. There is no intake form or declared mode.
 
+`## Inputs` follows [`recording-inputs.md`](../Core/recording-inputs.md); read it before reading inputs.
 Read the supplied material and inspect the repository for current architecture and conventions.
 Read `skai/integration.md` and applicable canonical requirements when present. Do not ask the
 supervisor for facts the inputs or repository provide. Infer the spec name from context when possible;
@@ -34,7 +35,7 @@ skai/working-docs/<spec-name>/<spec-name>-design.md
 ```
 
 `<spec-name>` is the [working-doc](../Core/working-doc-conventions.md) session folder.
-Record durable paths or links in `## Inputs`. Restate conversation-only facts under Goal, Current
+Restate conversation-only facts under Goal, Current
 Architecture and Constraints, or the relevant `D#`; do not require a transcript or depend on hidden chat history.
 
 Reopen an existing named design in place—including for new implementation evidence or a later slice—
@@ -59,14 +60,14 @@ Use this order:
 ## Decision Log
 ```
 
-Completed designs always include Goal, Inputs, Discussion, API Sketch, Implementation Design and
+Completed designs include Goal, Inputs, Discussion, API Sketch, Implementation Design and
 Decision Log with those exact headings and no status text. Omit `## Implementation Design` before
 the first gate; its presence proves the gate advanced. When no detail is needed, write:
 `No additional implementation design is needed beyond the
 approved API and decisions.` Omit other empty boilerplate. A long document may have a table of contents.
 
 Use the smallest reviewable form for each material decision. Supporting prose may cover use cases,
-relevant data flow, ownership, dependencies, compatibility, migration, security, risks, or alternatives.
+data flow, ownership, dependencies, compatibility, migration, security, risks, or alternatives.
 Separate artifacts require independent structure or ownership by another workflow.
 
 ### Readiness for implementation planning
@@ -240,13 +241,13 @@ Show every new, modified, or removed API implied by the design:
 - Show members inside their enclosing type.
 - Omit unchanged definitions.
 - Show removed declarations with strikethrough.
-- Show a modified declaration as the struck old declaration followed by the proposed declaration.
-- Add documentation to new and modified API.
+- Show a modified declaration as the struck old declaration followed by the proposed one.
+- Document new and modified API.
 - Use language-tagged code fences.
-- When a protocol or interface defines an API, show it once. On a conforming type, show conformance
-  only; do not repeat the requirements. Show independently changed API on that type normally.
+- When a protocol or interface defines an API, show it once. On a conforming type, show only conformance,
+  not the requirements. Show independently changed API on that type normally.
 
-Explicitly state when no API changes are needed. Keep caller inventories, impact reports, and
+State when no API changes are needed. Keep caller inventories, impact reports, and
 implementation listings out of the sketch. Put material reasoning in the surrounding design and
 mechanical impact in the implementation artifact.
 
@@ -254,7 +255,7 @@ mechanical impact in the implementation artifact.
 
 After the planned gate advances, write `## Implementation Design` with only what implementation
 planning needs beyond approved decisions and API: component relationships, data flow, ownership,
-dependency boundaries, migration, compatibility, security, or other material constraints as applicable.
+dependency boundaries, migration, compatibility, security, or other material constraints.
 Do not restate the API or give line-by-line implementation instructions.
 
 If this exposes a material API or design problem, follow *Returning to Discussion*. Otherwise finish
@@ -262,18 +263,18 @@ without another approval.
 
 ## Related workflows
 
-Invoke sibling workflows only when their owned artifact is needed:
+Invoke sibling workflows only when their artifact is needed:
 
 - If the project has a production UI Map, invoke [`../UIMap/ui-map-architecture.md`](../UIMap/ui-map-architecture.md) for a new or changed scene, route, or domain. Without a production map, invoke it only after the supervisor approves a material discussion item (`D#`) adopting one; otherwise
   describe the UI design here. Its completed package becomes an input.
-- If a product specs catalog omits existing shipping behavior this work needs, invoke [`../ProductSpecs/product-specs-authoring.md`](../ProductSpecs/product-specs-authoring.md). It owns the
+- If a product specs catalog omits shipping behavior this work needs, invoke [`../ProductSpecs/product-specs-authoring.md`](../ProductSpecs/product-specs-authoring.md). It owns the
   backfill package and gates. Run the backfill here only if an open discussion item (`D#`) or the current
   slice's API Sketch cannot be resolved without it. Otherwise record the need for separate supervisor
   orchestration and continue. Without a catalog, record missing behavior as an assumption. Planning
   new behavior does not automatically trigger product specs authoring.
 
 Siblings own their artifacts and gates; link their results without duplicating them. Dev Specs Authoring
-writes only its authoring artifact. Sibling packages, canonical requirements, and `skai/integration.md`
+writes only its authoring artifact and input snapshots. Sibling packages, canonical requirements, and `skai/integration.md`
 are read-only.
 
 A required sibling may run after the initial API Sketch but before its gate, or later. On completion,
@@ -287,7 +288,7 @@ the cut as a material discussion item (`D#`). After approval, add `## Delivery S
 (its outcome and boundary) and brief bullets for later slices. Do not create empty future mini-plans.
 
 The API Sketch covers the current slice and only future constraints needed to avoid an architectural
-dead end. One design may produce several task lists over time, named `<spec-name>-<slice-name>-impl.md`
+dead end. One design may produce several task lists, named `<spec-name>-<slice-name>-impl.md`
 in the same session folder. Declare each slice's `-impl.md` path in Delivery Slices when it becomes
 current, before implementation planning.
 

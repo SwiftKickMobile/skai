@@ -9,6 +9,7 @@ is also its GitHub release notes.
 
 Technical document: [`Releases/unreleased.md`](Releases/unreleased.md).
 
+- **Recording inputs.** An artifact now records, for each thing it was built from, the commit it was read at, so a later session can ask git what has changed since. Wiki pages, tickets and other outside sources are saved into the project under `skai/inputs/` first.
 - **Conflicts between sources.** An agent that finds its sources disagree, or a check failing on content its task did not change, no longer settles it alone or starts a separate fix by itself. It raises a Discussion item, or stops at a blocked gate in the promotion workflows, and the supervisor decides.
 - **Figma designs.** The structure check no longer stops on a design file with grouped layers or values that differ across a layer's parts.
 

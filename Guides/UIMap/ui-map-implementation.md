@@ -2,7 +2,7 @@ Managed-By: skai
 Managed-Id: guide.ui-map-implementation
 Managed-Source: Guides/UIMap/ui-map-implementation.md
 Managed-Adapter: repo-source
-Managed-Updated-At: 2026-11-26
+Managed-Updated-At: 2026-12-02
 
 # UI Map Implementation
 
@@ -44,6 +44,8 @@ For a new artifact the skill **infers** its run mode from context at initiation;
 - **Build** — inferred when UI Map implementation owns the structural conformance work. The skill implements and checks UI-map-owned `implement` and `placeholder` work — scaffold placeholders, wire routes, move/rename to conform, build green, then promote when a proposed map exists — delivering a reachable, navigable skeleton. Unchecked `handoff` items block Build completion/promotion until the owning workflow resolves them and the run can resume. Build does not imply scaffolding, and unrelated tasks elsewhere in the same session do not turn a Build into Plan.
 
 ## Inputs
+
+`## Inputs` follows [`recording-inputs.md`](../Core/recording-inputs.md); read it before reading inputs.
 
 Required:
 
@@ -106,9 +108,9 @@ Skeleton:
 ## Decision Log
 ```
 
-The stage sections are filled in as the workflow runs. Replace `<Plan | Build>` with exactly one inferred value; a later workflow reads that recorded Mode before acting. Write every section as a record of UI Map conformance within this run's current scope. When the same session also contains separate work, omit that work entirely from Goal, Audit, Discussion, Code Changes, Change Requests, and Evidence — do not mention it to explain exclusions, ownership, or sequencing. `## Code Changes` and `## Evidence` follow the formats in [`ui-map-implementation-artifacts.md`](ui-map-implementation-artifacts.md); `## Change Requests` links any change request filed against the package for a map change this run asked for ([`change-requests.md`](../Core/change-requests.md)); it may be empty.
+The stage sections are filled in as the workflow runs. Replace `<Plan | Build>` with exactly one inferred value; a later workflow reads that recorded Mode before acting. Write every section as a record of UI Map conformance within this run's current scope. When the same session also contains separate work, omit that work from Goal, Audit, Discussion, Code Changes, Change Requests, and Evidence — do not mention it to explain exclusions, ownership, or sequencing. `## Code Changes` and `## Evidence` follow the formats in [`ui-map-implementation-artifacts.md`](ui-map-implementation-artifacts.md); `## Change Requests` links any change request filed against the package for a map change this run asked for ([`change-requests.md`](../Core/change-requests.md)); it may be empty.
 
-`## Inputs` lets a later workflow use the artifact without embedding the UI Map documentation: record exact paths to the target map, any architecture artifact, [`ui-map-implementation.md`](ui-map-implementation.md), the selected platform guide, and any placeholder or form-factors guide, addendum or project document used. A consumer loads those references before acting on the artifact.
+`## Inputs` lets a later workflow use the artifact without embedding the UI Map documentation: list the target map, any architecture artifact, [`ui-map-implementation.md`](ui-map-implementation.md), the selected platform guide, and any placeholder or form-factors guide, addendum or project document used. A consumer loads those references before acting on the artifact.
 
 ## Gates
 
@@ -225,7 +227,7 @@ Compare code against the target map for:
 
 A project convention counts only when the project's conventions declare it; an undeclared pattern the code follows is a deviation.
 
-Read a route's kind and modal style from the modifier or host it is actually bound to, not from an enum's name. For example, an enum named `MessageRoute` is still modal if bound to `.sheet(item:)`.
+Read a route's kind and modal style from the modifier or host it is bound to, not from an enum's name. For example, an enum named `MessageRoute` is still modal if bound to `.sheet(item:)`.
 
 Findings are observed deviations only. Inspect the relevant code and project metadata; do not record a guide-required ingredient that is already present or enumerate conforming scenes. Keep each architecture source's stated operation separate from additional deviations observed at the same implementation site: an `M#` or `D#` covers only the operation it states, while any other deviation is an independent audit finding and cannot broaden or reclassify that source.
 
@@ -253,7 +255,7 @@ Discussion items are `D#`, whether the decision comes from an audit finding or a
 - `[Proposal]` — the agent recommends a course of action; the supervisor accepts, rejects, or modifies.
 - `[Tradeoff]` — two or more options plus the agent's recommended pick and why. Never a neutral menu.
 
-A finding that the *map* itself is wrong is not a separate Kind: it is an ordinary `[Proposal]` / `[Tradeoff]` whose recommended action — and `Decision` — is a map change (see *When the map must change* below).
+A finding that the *map* itself is wrong is not a separate Kind: it is an ordinary `[Proposal]` / `[Tradeoff]` whose recommended action — and `Decision` — is a map change (see *When the map must change*).
 
 A gap on an input you rely on, or an item of yours that cannot be resolved because something outside this work is not yet known, is handled per [`known-gaps.md`](../Core/known-gaps.md).
 
@@ -293,7 +295,7 @@ Only after the discussion-complete gate advances with no map change pending, tra
 
 ### Code change items
 
-Write new `T#` items unchecked in the format defined in [`ui-map-implementation-artifacts.md`](ui-map-implementation-artifacts.md): an unchecked checkbox, a stable `T#` ID, an identity, **Description**, **Disposition** (`implement` / `placeholder` / `planned` / `handoff`), **Realizes** (what this item carries out), and **Touches**. Build the list from the audit's already-separated sources: create one item for each applicable `M#` or `D#`, then one for each independent audit finding without an ID. Implementation overlap does not merge sources. Keep all operations from one source under the same checkbox; terminal promotion is the whole-change exception. Before the gate, when a proposed map exists, check that the package's promoted destination
+Write new `T#` items unchecked in the format in [`ui-map-implementation-artifacts.md`](ui-map-implementation-artifacts.md): an unchecked checkbox, a stable `T#` ID, an identity, **Description**, **Disposition** (`implement` / `placeholder` / `planned` / `handoff`), **Realizes** (what this item carries out), and **Touches**. Build the list from the audit's already-separated sources: create one item for each applicable `M#` or `D#`, then one for each independent audit finding without an ID. Implementation overlap does not merge sources. Keep all operations from one source under the same checkbox; terminal promotion is the whole-change exception. Before the gate, when a proposed map exists, check that the package's promoted destination
 (`change-requests.md` rule 4) is available and identify live references in the map/app repositories and resolved repositories of
 linked related packages or callers. A collision or inaccessible
 required reference blocks before writing the production map; never merge or overwrite a destination.
@@ -316,7 +318,7 @@ After separating the sources, assign each item's Disposition independently from 
 | `wire-route` | wire a new route | `placeholder` | `planned` |
 | `remove` | the map dropped an element → delete its code | `implement` | `planned` |
 
-A change not in the table still gets its disposition from the same principle — apply the `implement` / `placeholder` / `planned` / `handoff` definitions in [`ui-map-implementation-artifacts.md`](ui-map-implementation-artifacts.md) to the change at hand.
+A change not in the table still gets its disposition from the same principle — apply the `implement` / `placeholder` / `planned` / `handoff` definitions in [`ui-map-implementation-artifacts.md`](ui-map-implementation-artifacts.md) to it.
 
 **Routes aren't special.** The skill wires route *structure*, not new feature data. In Build, a **new route** is `placeholder`: a new destination receives no feature inputs, while an existing destination keeps its inspectable input contract when the project already defines the required value sources; if a required source is undefined, stop in Discussion under *Finding disposition*. A **mechanical kind change** on an already-wired route (e.g. nav → modal) is `implement`. In Plan, the same UI-map-owned route work is `planned`. A **real route refactor** is `handoff`.
 
@@ -355,7 +357,7 @@ On restart, locate the package at its active/promoted path and inspect its recor
 
 An uncertain unrecorded outcome uses the standing blocked route, not a fabricated success record.
 
-This item exists only when there is a proposed map to promote. In a conformance run with **no change package** — code conformed to the production map, which does not change — there is nothing to promote: omit the promote item, leave the production map and its render untouched, and end at green build (Build) or the approved spec (Plan).
+This item exists only when there is a proposed map to promote. In a conformance run with **no change package** — code conformed to the production map, which does not change — omit the promote item, leave the production map and its render untouched, and end at green build (Build) or the approved spec (Plan).
 
 ### Code Changes gate
 
@@ -380,11 +382,11 @@ Per item:
 
 On resume, re-audit every unchecked `handoff` item. If external work has made the described code conform, check that same `T#` item and preserve `Disposition: handoff`; if it still does not conform, leave it unchecked and remain blocked. The same completion rule applies when another workflow implements a `planned` item: check it, but preserve `Disposition: planned`.
 
-**Placeholder shape.** The exact placeholder shape is platform-specific — load the matching reference: [`ui-map-swiftui-placeholders.md`](ui-map-swiftui-placeholders.md) for the `SKAISwiftUI` API, per-route-kind scaffold patterns, the NavigationStack-at-the-presentation-boundary rule, dismiss/breadcrumb behavior, the real-screen entry trigger, and the new-scene no-inputs rule; [`ui-map-compose-placeholders.md`](ui-map-compose-placeholders.md) for the placeholder library API and matching patterns.
+**Placeholder shape.** The exact shape is platform-specific — load the matching reference: [`ui-map-swiftui-placeholders.md`](ui-map-swiftui-placeholders.md) for the `SKAISwiftUI` API, per-route-kind scaffold patterns, the NavigationStack-at-the-presentation-boundary rule, dismiss/breadcrumb behavior, the real-screen entry trigger, and the new-scene no-inputs rule; [`ui-map-compose-placeholders.md`](ui-map-compose-placeholders.md) for the placeholder library API and matching patterns.
 
 **Moving files.** When an item relocates tracked files, use `git mv` to preserve history. Use plain `mv` only for untracked files.
 
-**Scaffold markers.** Every scaffold site carries a greppable in-code marker — a `🟡` comment stamped with the change-id (e.g. `// 🟡 UI Map scaffold <change-id>`): one file-level marker on a new placeholder file, one marker per injected block in an existing real file (a real-screen entry trigger, route registration in a real nav host or tab bar). The `🟡` visually flags placeholder code; the change-id lets a later productionization pass grep all of one change's scaffold sites. This skill does **not** remove these at its own completion — they are the handoff for productionizing the placeholders (invariant: no markers left for a change-id = fully productionized). Exact marker syntax lives in the placeholder reference.
+**Scaffold markers.** Every scaffold site carries a greppable in-code marker — a `🟡` comment stamped with the change-id (e.g. `// 🟡 UI Map scaffold <change-id>`): one file-level marker on a new placeholder file, one marker per injected block in an existing real file (a real-screen entry trigger, route registration in a real nav host or tab bar). The `🟡` flags placeholder code; the change-id lets a later productionization pass grep all of one change's scaffold sites. This skill does **not** remove these at its own completion — they are the handoff for productionizing the placeholders (invariant: no markers left for a change-id = fully productionized). Exact marker syntax lives in the placeholder reference.
 
 **Reaching a new scene from an existing real screen.** When the selected placeholder guide or project conventions define this mapping, a `wire-route` item registers the destination on the real nav host or tab bar and adds the entry trigger that mapping defines for that host so the skeleton is click-through-able; each injected block carries the change-id scaffold marker. If no trigger mapping is available, STOP in Discussion before writing Code Changes under *Finding disposition*; do not hand-roll or omit it.
 
@@ -417,7 +419,7 @@ STOP at a blocked gate for:
 
 Verification is the agent's automated build — a green build conforming to the target map is the deliverable:
 
-- **Every successful Build run performs a fresh completion build during the current run**, even when the audit finds no changes to make. Append a new evidence bracket for that invocation; do not infer build health from an empty change list or satisfy current-run evidence by relying on, replacing, or overwriting a prior run's evidence.
+- **Every successful Build run performs a fresh completion build during the current run**, even when the audit finds no changes. Append a new evidence bracket for that invocation; do not infer build health from an empty change list or satisfy current-run evidence by relying on, replacing, or overwriting a prior run's evidence.
 - **Agent runs additional automated verification** at chunk boundaries as needed: build/compile, platform-specific checks, and any project-specific automated checks from `skai/integration.md`.
 - **Agent may render the proposed map** when validating it helps. Promotion **must** render the production YAML directly to the production HTML page and record successful evidence. Use a project-specific override when one exists; otherwise use the SKAI default renderer from [`ui-map-guide.md`](ui-map-guide.md). Rendering validates the map target; it does not authorize editing it.
 

@@ -2,7 +2,7 @@ Managed-By: skai
 Managed-Id: guide.dev-specs-implementation
 Managed-Source: Guides/DevSpecs/dev-specs-implementation.md
 Managed-Adapter: repo-source
-Managed-Updated-At: 2026-11-11
+Managed-Updated-At: 2026-12-02
 
 # Dev Specs Implementation
 
@@ -18,6 +18,8 @@ known-difference cleanup under *Completion*.
 Everything you write for a person follows [`writing-style.md`](../Core/writing-style.md); read it before writing.
 
 ## Inputs and initiation
+
+`## Inputs` follows [`recording-inputs.md`](../Core/recording-inputs.md); read it before reading inputs.
 
 Start from the exact design path from [`dev-specs-authoring.md`](dev-specs-authoring.md).
 Without a design, load Dev Specs Authoring; return on completion if the request also asks for
@@ -36,7 +38,7 @@ Missing external inputs block. Never infer approval from chat history or repair 
 
 Before auditing or writing the artifact, require `skai/integration.md` to define needed build, test,
 and runtime commands. Block on missing or unfilled commands; the supervisor establishes them through
-normal SKAI install/update, then resumes planning. This includes greenfield work; commands may name
+SKAI install/update, then resumes planning. This includes greenfield work; commands may name
 the project structure its setup tasks will create.
 
 The supervisor's request sets the endpoint; do not store a mode:
@@ -44,7 +46,7 @@ The supervisor's request sets the endpoint; do not store a mode:
 - **Plan**: create the artifact, obtain approval, and finish for handoff without changing code.
 - **Build**: create the artifact, obtain approval, and implement it.
 
-A request that asks only for an implementation plan is Plan.
+A request for only an implementation plan is Plan.
 
 On initiation, reopen an existing artifact in place—including after Plan handoff, interruption, a
 bounded stop, or a design return. Re-audit current code and design. Preserve task IDs and checked tasks with current
@@ -60,11 +62,11 @@ skai/working-docs/<spec-name>/<spec-name>-impl.md
 ```
 
 For an activated delivery slice, use the design's declared `<spec-name>-<slice-name>-impl.md`. In
-`## Inputs`, record the exact design path, every sibling artifact a task realizes, and key implementation
+`## Inputs`, record the design, every sibling artifact a task realizes, and key implementation
 or convention sources a fresh agent must read. If `## Delivery Slices` does not declare the requested
 slice current, load Dev Specs Authoring to make it current, then return. Omit broad file inventories.
 
-Use this compact shape:
+Use this shape:
 
 ```text
 # <Change> Implementation
@@ -87,7 +89,7 @@ Use this compact shape:
 ```
 
 Omit `Disposition` for owned work and `Touches` or detailed `Work` when they add no useful precision.
-Do not force a subtask count. Order tasks by dependency with stable `T#` IDs; never renumber them.
+Do not force a subtask count. Order tasks by dependency with `T#` IDs; never renumber them.
 Removing a task retires its ID.
 
 Map every in-scope design obligation to a task or explicit deferral/handoff. Each task names what it
@@ -178,7 +180,7 @@ and integration commands needed to make the design executable. Reference the des
 
 If the design links a UI Map change package, invoke [`../UIMap/ui-map-implementation.md`](../UIMap/ui-map-implementation.md) during the audit in the larger-feature context; it owns map conformance planning and gates. After completion, carry each
 `planned` and `handoff` item as an outer task, using the returned artifact path under
-`skai/promoted/<change-id>/ui-map/` after promotion. If the design already links a promoted Plan,
+`skai/promoted/<change-id>/ui-map/` after promotion. If the design links a promoted Plan,
 consume its pending items there without promoting again; check the current production map for later
 changes before relying on the plan. For a no-proposal conformance run, use its working-doc session path. In both
 cases, Realizes names the sibling artifact path and item ID. Give the outer task `Disposition handoff`
@@ -277,7 +279,7 @@ Stop at a blocked gate when:
 Leave the current task unchecked; identify the smallest needed decision or external change. For
 non-design blockers, record `[evidence: blocked — needs <result>]` on the task before waiting and
 the supervisor's resolution there before resuming. Transfer design/API problems to Dev Specs Authoring in the
-same response without a separate implementation-side blocked gate. Authoring reopens its artifact,
+same response without an implementation-side blocked gate. Authoring reopens its artifact,
 records the problem (reopening or adding a `D#`), and ends at its Discussion gate. When the design
 returns ready, re-audit, revise the task list, and stop at the
 implementation-plan gate again.
@@ -292,7 +294,7 @@ For Plan:
 `🏁 Complete. The implementation plan is approved for handoff.`
 
 Before Build completion, compare task evidence with later mutations. Rerun only checks they may have
-invalidated; do not add a blanket rerun when all relevant evidence is current.
+invalidated; no blanket rerun when all relevant evidence is current.
 
 After verifying implemented behavior, update or remove known-difference notes for addressed
 requirements. Preserve remaining differences, including on other platforms. Change only those notes
@@ -302,7 +304,7 @@ For Build, complete when every task is checked, required evidence is current, an
 
 `🏁 Complete. The change is implemented and verified.`
 
-If any task is unchecked, use the appropriate blocked or requested-boundary gate instead of a completion line.
+If any task is unchecked, use the blocked or requested-boundary gate instead.
 
 ## Project Addendum
 

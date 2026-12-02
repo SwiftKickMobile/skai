@@ -2,7 +2,7 @@ Managed-By: skai
 Managed-Id: guide.product-specs-authoring
 Managed-Source: Guides/ProductSpecs/product-specs-authoring.md
 Managed-Adapter: repo-source
-Managed-Updated-At: 2026-11-26
+Managed-Updated-At: 2026-12-01
 
 # Product Specs Authoring
 
@@ -13,7 +13,7 @@ Print `📖 SKAI guide: product-specs-authoring` now, as a line of its own. Read
 Draft product requirements in a **change package**, settle questions with the supervisor and ready
 it to promote.
 
-Edit only the package and drafts, not canon. Adjacent findings go in Discussion if they affect
+Edit only the package, drafts and input snapshots, not canon. Adjacent findings go in Discussion if they affect
 requirement decisions, Assumptions and TODOs if nonblocking, Out of scope if excluded;
 adjacent edits need separate authorization. Before drafting, read
 [`product-specs-catalog.md`](product-specs-catalog.md) for content rules;
@@ -24,7 +24,7 @@ Everything you write for a person follows [`writing-style.md`](../Core/writing-s
 
 ## The change package
 
-[`product-specs-artifacts.md`](product-specs-artifacts.md) § The Package owns the path and contents:
+`product-specs-artifacts.md` § The Package owns the path and contents:
 `product-specs-authoring.md`, drafts in `proposed-product-specs/`, `product-specs-review.html`,
 promotion artifacts; read [`change-requests.md`](../Core/change-requests.md) for the **base** and requests.
 
@@ -68,7 +68,7 @@ delete or split files; retirement edits a requirement in its file. Needed splits
 ## Modes
 
 - **Baseline** — the base holds none of the files this package writes; everything is an addition.
-- **Scoped change** — the base already holds files this package modifies, retires or adds to.
+- **Scoped change** — the base holds files this package modifies, retires or adds to.
 
 **Infer mode from the base, never caller declaration.** A package may be baseline for one scope
 and a scoped change overall. In doubt, use scoped change; it handles baselines with explicit items.
@@ -151,6 +151,8 @@ supervisor.
 
 Start on an explicit signal: "write", "backfill", "update the requirements for X" or "request a change to <package>". Earlier context sets no entry point or mode.
 
+`## Inputs` follows [`recording-inputs.md`](../Core/recording-inputs.md); read it before reading inputs.
+
 1. When the catalog does not exist yet, follow [`artifact-hosting.md`](../Core/artifact-hosting.md)
    to settle where it lives and link it from the README.
 2. Read [`product-specs-catalog.md`](product-specs-catalog.md) and the existing catalog.
@@ -171,27 +173,27 @@ items only when the fix needs a decision.
 **Re-read the base on every reopen.** Re-derive mode and list from it, promoted requests'
 drafts too.
 
-**Resolved decisions keep their history.** Resolved `- [x] D<n>` items keep their number, Concern,
+**Resolved decisions keep their history.** `- [x] D<n>` items keep their number, Concern,
 Options and Proposal; *Resolution* governs state. Continue numbering new items; keep draft links current.
 
 ## Drafting
 
-One author writes drafts. Research and review may be delegated, but delegated sessions write
+One author writes drafts. Research and review may be delegated, but those sessions write
 nothing in the package — no draft, item or ID. Their returns are input, never text carried into drafts.
 
 ### Concept inventory
 
 Before any app behavior, list the concepts the change touches and check each against the company's
-own vocabulary and the base's `domains/` and glossary (its drafts over the catalog). A concept that is absent, or whose
+vocabulary and the base's `domains/` and glossary (its drafts over the catalog). A concept that is absent, or whose
 meaning changes, is drafted first, in `domains/` and the glossary, and brought to `## Discussion` as one
 `[Proposal]` item naming them: an open non-gap item holds behavior depending on them at the
-blocked gate, `auto` included; one the supervisor has already settled is recorded
-as *Resolution*'s checked item and drafting continues. An inventory that finds every concept
-already in the base says so under `## Assumptions and TODOs`. ❌ sharing requirements
+blocked gate, `auto` included; one the supervisor has settled is recorded
+as *Resolution*'s checked item and drafting continues. An inventory finding every concept
+in the base says so under `## Assumptions and TODOs`. ❌ sharing requirements
 drafted before the base had a Collaborator, each rewritten once it landed · ✅ Collaborator
 and its roles confirmed, then the sharing behavior on them.
 
-Optional `## Situations` names situations and the IDs that serve each in the product manager's terms,
+Optional `## Situations` names situations and the IDs serving each in the product manager's terms,
 so they can confirm their input was understood and a designer has the brief.
 
 ### Working a backfill
@@ -206,12 +208,12 @@ existing coverage. Never add requirements to enumerate instances of an already-c
 
 ### Working a scoped change
 
-Edit drafts under `proposed-product-specs/` (initialized as *What `proposed-product-specs/` holds*
-says), never catalog files. Keep every ID. For each requirement, rule or table row whose text changes, apply
+Edit drafts under `proposed-product-specs/` (initialized per *What `proposed-product-specs/` holds*),
+never catalog files. Keep every ID. For each requirement, rule or table row whose text changes, apply
 *Modify vs. retire* in the catalog guide: clarification keeps the ID; changed contracts retire it
 and add a new one. **Before modifying or retiring an ID or a glossary
 entry, run the tool's `references`** (the ID, or the term for every linked occurrence) over the
-catalog, the design specs and the active packages and decide per citation whether it still holds: a
+catalog, design specs and active packages and decide per citation whether it still holds: a
 catalog citation that does not is re-pointed by drafting its file into the package; one in the
 design specs or another affected input by the route `change-requests.md` has the supervisor
 pick; name others in the sweep for their owner. Record the sweep under `## Verification`. Ambiguous calls become Discussion items: they burn an ID and re-point every dev spec citing it.
@@ -231,7 +233,7 @@ A gap on an input you rely on, or an item of yours that cannot be resolved becau
 
 What the supervisor must settle: apparent defects, undefined boundaries, placement or scope
 choices beyond your authority, implemented behavior absent from designs, the inventory's new or
-changed concepts. Sources that conflict on something the work depends on earn a Discussion item, as does a failing check on something this task did not change. Do not pick a side; say what you found and recommend. Draft settled behavior and your own authorized
+changed concepts. Sources that conflict on something the work depends on earn a Discussion item, as does a failing check on something this task did not change. Do not pick a side; say what you found and recommend. Draft settled behavior and your authorized
 choices directly; assumptions record what is taken as given.
 
 With no items, Discussion is one sentence saying nothing waits on the supervisor and which inputs
@@ -267,10 +269,10 @@ links.
 
 ### Resolution
 
-On the supervisor's explicit approval of an item: check the box and append
+On explicit supervisor approval of an item: check the box and append
 `- **Decision** <resolution>.` last; the original is kept. Remove resolved items nothing current cites or needs. For gaps, remove **Gap**; Decision names the outcome and whether the question was answered, the placeholder adopted or the item omitted. Keep at most one Decision: replace it and log `decided` on change. Only withdrawal without replacement reopens: remove Decision, uncheck, log `reopened`. End with append-only `## Decision Log`: `- <ID> decided|gap|reopened — <one line>` per state change; keep entries after item removal. The tool checks they agree. A decision the
 supervisor supplies without an item is recorded as a checked item with its Decision line. Apply a decision
-that differs from the recommendation before continuing; an approved contract that differs from
+differing from the recommendation before continuing; an approved contract differing from
 confirmed implementation behavior gets the known-difference note under the draft requirement. Keep
 the item's links aligned with the drafts.
 
@@ -280,7 +282,7 @@ Maintain `## Requirement Changes` from the first draft: each draft edit updates 
 difference at [`product-specs-artifacts.md`](product-specs-artifacts.md)'s granularity. Never defer
 past the gate: the page takes each change's reason from it; the pre-gate `check-changes` confirms it.
 
-On reopen, recompute the difference and reconcile items; never reset the section. Keep matching items' `R#`, and a justification only while it still explains the current difference;
+On reopen, recompute the difference and reconcile items; never reset the section. Keep matching items' `R#`, and a justification only while it explains the current difference;
 add new differences, remove vanished ones.
 
 ## Completion
@@ -293,7 +295,7 @@ validate and render once more, say whether promotion can follow now or waits on 
 
 Before each response during drafting and Discussion, update `product-specs-authoring.md` with
 `## Requirement Changes`, align `proposed-product-specs/`, run `validate` then `render` on every
-material change (listed in the artifacts guide), and emit the prescribed gate. Apply changes, never merely describe them.
+material change (listed in the artifacts guide), and emit the prescribed gate. Apply changes, never just describe them.
 
 ## Project Addendum
 

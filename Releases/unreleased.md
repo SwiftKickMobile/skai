@@ -1,5 +1,11 @@
 # Unreleased
 
+**Recording inputs (skai#145)**
+
+- 2026-12-01 **Every input records the commit it was read at.** A new shared guide, `Guides/Core/recording-inputs.md`, makes `## Inputs` a table with one row per input: the input as a link to a path in a repository, what it provides, and the commit. The seven guides whose artifacts list what they were built from point to it (`product-specs-authoring.md`, `design-specs-authoring.md`, `design-authoring.md`, `ui-map-architecture.md`, `ui-map-implementation.md`, both dev specs guides). Artifacts written earlier are not covered and need no change. `ui-map-architecture.md` no longer names `## Inputs` as a place to restate fully specified input. Six of the seven guides and `process-flow.md` also carry small wording trims that paid for the added text; no rule changed.
+- 2026-12-01 **Sources outside the project's repositories are saved into it.** A wiki page, ticket or other source with a URL is saved as text under `skai/inputs/<host>/`, a new folder beside `changes/` and `promoted/`, and listed like any other path; `Bin/input-path.py` prints the file's path and first line for a URL, and the path for a file the supervisor hands over, under `skai/inputs/files/` (`internal/tests/tools/input-path/test.py`). The four authoring guides that limit what the agent edits now also allow these snapshots. Commit the folder with the rest of the project; nothing to migrate.
+- 2026-12-01 **House style** (`Guides/Core/process-flow.md` § Recording inputs): holds the pointer sentence and the property that says which guides carry it. A project guide written to the house style follows it.
+
 **Conflicts between sources (skai#120)**
 
 - 2026-11-26 **One rule for a conflict between sources.** An agent whose sources conflict on something its work depends on, or that sees a check fail on content its task did not change, picks no side. Guides with a Discussion section raise a Discussion item (`product-specs-authoring.md`, `design-specs-authoring.md`, `design-authoring.md`, `dev-specs-authoring.md`, `ui-map-architecture.md`, `ui-map-implementation.md`); the promotion guides stop at a blocked gate (`product-specs-promotion.md`, `design-specs-promotion.md`, `design-promotion.md`). Managed content only; no existing artifact changes.

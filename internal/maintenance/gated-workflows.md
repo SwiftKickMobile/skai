@@ -119,6 +119,7 @@ The operational core is inlined in each guide using the standard template above.
 - The applicable gate and advance-intent invariants under the explicitly declared control model, using the default template where applicable
 - Workflow-specific gate descriptions, phase sequencing, `auto` skip/fix rules
 - Workflow-specific procedures, examples, and reference material
+- The inputs pointer sentence, verbatim from process-flow § Recording inputs, once and before the guide's first instruction to read inputs, when its artifact lists under `## Inputs` what it was built from; the form of `## Inputs` is `Guides/Core/recording-inputs.md`'s and is never inlined
 
 **What guides should NOT contain.** Most of these are enforced by a corresponding sanity-scan check ([`guide-authoring.md` § Sanity scan](guide-authoring.md#sanity-scan-after-every-guide-edit)); where a sanity-scan reference is given on a bullet, the authoritative rule phrasing lives there. The list here is for awareness during authoring.
 

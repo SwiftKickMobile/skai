@@ -2,7 +2,7 @@ Managed-By: skai
 Managed-Id: guide.design-authoring
 Managed-Source: Guides/Design/design-authoring.md
 Managed-Adapter: repo-source
-Managed-Updated-At: 2026-11-26
+Managed-Updated-At: 2026-12-01
 
 # Design Authoring
 
@@ -13,7 +13,7 @@ Print `📖 SKAI guide: design-authoring` now, as a line of its own. Read this g
 Settle decisions with the supervisor; draw and list a **change package** against a **base** per
 [`change-requests.md`](../Core/change-requests.md), ready for [`design-promotion.md`](design-promotion.md).
 
-Edit only the package and drawings; carry input changes at *Completion*. For Figma, load [`figma-designer-guide.md`](figma-designer-guide.md).
+Edit only the package, drawings and input snapshots; carry input changes at *Completion*. For Figma, load [`figma-designer-guide.md`](figma-designer-guide.md).
 
 Everything you write for a person follows [`writing-style.md`](../Core/writing-style.md); read it before writing.
 
@@ -42,7 +42,7 @@ update freely; promotion archives each type independently.
 # Design — <name>
 [Review page](design-review.html)
 ## Goal                   one or two sentences; no motivation essay
-## Inputs                 draft sources; base first for requests
+## Inputs                 draft sources
 ## Discussion             open questions and decisions
 ## Design Changes         live typed change list
 ## Assumptions and TODOs  what the designs assume; notes needing no decision; filed requests
@@ -108,6 +108,8 @@ The workflow starts on an explicit signal — "design X", "mock up X", "backfill
 "request a design change to <package>". A fix that changes nothing visible needs no package: follow
 `design-system-changes.md`.
 
+`## Inputs` follows [`recording-inputs.md`](../Core/recording-inputs.md); read it before reading inputs.
+
 On the signal:
 
 1. Read the tool guide. Then read, from the design file, its recorded conventions, its app-wide
@@ -148,7 +150,7 @@ so, and the supervisor resolves it by approving the recommended option as a tria
 ### What earns an item
 
 An item is a decision the agent needs from the supervisor: a departure from the base or an
-existing design that the agent proposes, behavior that looks like a defect, a product question the inputs leave open, a scope
+existing design the agent proposes, behavior that looks like a defect, a product question the inputs leave open, a scope
 call that could go either way. Sources that conflict on something the work depends on earn a Discussion item, as does a failing check on something this task did not change. Do not pick a side; say what you found and recommend. Design iteration (layout, spacing, copy, the look) and changes the supervisor asks for at a review
 need no new item; the design is the record. One that changes an existing decision replaces it and logs the change.
 
@@ -184,8 +186,8 @@ Follow these in everything drawn, a scratch Section included: what the superviso
 production. IDs are stable, never reused, and a retired practice keeps its line, marked retired,
 so a review or a Description can cite one.
 
-- **DP-01 Look before drawing.** Before drawing anything, check the component library, the styles
-  and the values for something that fits. Where something nearly fits, add a variant or a property
+- **DP-01 Look before drawing.** Before drawing, check the component library, styles
+  and values for something that fits. Where something nearly fits, add a variant or property
   to it as a drafted change; never draw a lookalike.
 - **DP-02 What recurs is defined once.** An element that recurs across screens (a card, a row, a
   header) is a component and each use an instance; a look that recurs (a separator, a field shape)
@@ -193,9 +195,9 @@ so a review or a Description can cite one.
   not meant. The definition exists by Review. A fix is made to the definition, so every use gets it.
 - **DP-03 A change to something shared is checked everywhere it is used.** Before changing a shared
   component, style or value, see where it is used; afterward, look for the old look surviving
-  anywhere, the component library's own examples and other features' screens included.
+  anywhere, the component library's examples and other features' screens included.
 - **DP-04 Content goes in through component properties.** A component has a property for what
-  varies from one use to the next (a label, an icon, an optional part); screens set properties and
+  varies between uses (a label, an icon, an optional part); screens set properties and
   never detach or restructure an instance.
 - **DP-05 States live in the component; screens choose them.** A control's states and a recurring
   overlay's forms are variants in the library; a screen picks one and does not draw its own.
@@ -203,19 +205,19 @@ so a review or a Description can cite one.
 ## Mockups
 
 When the Discussion gate advances, draw each distinct change the Goal and Inputs call for, as
-decisions and feedback currently stand, in the package's Section on its page, or its
+decisions and feedback stand, in the package's Section on its page, or its
 request section. Draw each in as few frames as show it, normally one, cropped where the tool
 guide's crop rule applies; its Description says where else it applies, and promotion carries it
 there. Not every affected frame needs a drawing. Which states earn a frame, and
 what is also drawn at each form factor, are the tool guide's rules.
 
-A case an app-wide design already covers is not drawn again and needs no Discussion item: the
+A case an app-wide design covers is not drawn again and needs no Discussion item: the
 entry that relies on it, or `## Out of scope`, cites that design by name, and the case counts as
 covered. A screen that departs from an app-wide design is an ordinary change, drawn and listed.
 If coverage is unclear, raise a Discussion item.
 
 A screen frame carries a purpose note where the tool guide calls for one, in the form it gives:
-written when the frame is drawn and rewritten when what the frame is for changes. A Description says what changed;
+written when the frame is drawn and rewritten when its purpose changes. A Description says what changed;
 the note says what the frame is for; the two never disagree.
 
 Requested
@@ -232,8 +234,8 @@ each breach; look at each signal and judge it, and never fix one by rote. Then r
 - **Coverage.** Every drawn state traces to an input. Everything the inputs ask of this change is
   drawn once as above, covered by a cited app-wide design, or under `## Out of scope`. A repeated
   change drawn once and a case a cited app-wide design covers are not missing drawings.
-- **Reuse.** The practices hold across the package's frames, and every design system change is
-  listed, and drafted where it needs a draft.
+- **Reuse.** The practices hold across the package's frames; every design system change is
+  listed, and drafted where it needs one.
 - **Sample data.** Within a frame, what is shown could occur together (states, dates, counts,
   statuses, indicators). Across related frames, the same sample people and records agree. Against
   the inputs, what is shown follows them (ordering, grouping, what a state requires), and every
@@ -244,9 +246,9 @@ each breach; look at each signal and judge it, and never fix one by rote. Then r
 Fix each finding; where the inputs and a drawing disagree and the call is the supervisor's,
 raise a Discussion item. If a non-gap item is open, return to Discussion; otherwise end at Review.
 
-On feedback, in this order: apply everything that needs no further decision; park what does, as
-new Discussion items, together with any drawing that depends on their answers; then run the
-checks above again and route as above.
+On feedback, in this order: apply what needs no further decision; park what does, as
+new Discussion items, with any drawing that depends on their answers; then rerun the
+checks above and route as above.
 
 ## Design Changes
 

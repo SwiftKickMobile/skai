@@ -2,13 +2,13 @@ Managed-By: skai
 Managed-Id: guide.process-flow
 Managed-Source: Guides/Core/process-flow.md
 Managed-Adapter: repo-source
-Managed-Updated-At: 2026-11-26
+Managed-Updated-At: 2026-12-01
 
 # Process flow (house style reference)
 
 Print `📖 SKAI guide: process-flow` now, as a line of its own. Read this guide fully, then follow [Project Addendum](#project-addendum).
 
-Purpose: canonical definitions for process-flow mechanics (gates, advance intent, `auto`, and progress markers). This file is a **maintainer reference** used to ensure consistency across workflow guides. It is NOT a runtime dependency -- agents should not need to read this file during workflow execution. The operational core is inlined in each guide using the standard template defined in `internal/maintenance/gated-workflows.md`.
+Purpose: canonical definitions for process-flow mechanics (gates, advance intent, `auto`, and progress markers). This file is a **maintainer reference** that keeps workflow guides consistent. It is NOT a runtime dependency -- agents should not need to read it during workflow execution. The operational core is inlined in each guide using the standard template in `internal/maintenance/gated-workflows.md`.
 
 ## Declared workflow variants
 
@@ -40,22 +40,22 @@ This is not a gate. It does not require advance intent.
 
 ### Gate persistence
 
-Once a `⏳ GATE:` line is emitted, every subsequent response from the agent — including responses that answer questions, refine the gate-relevant material, discuss details, or otherwise back-and-forth without resolving the gate — must end with the *same* gate line, verbatim, until the gate actually moves.
+Once a `⏳ GATE:` line is emitted, every subsequent response — including responses that answer questions, refine the gate-relevant material, discuss details, or otherwise back-and-forth without resolving the gate — must end with the *same* gate line, verbatim, until the gate actually moves.
 
-The gate stays "on" between turns. Re-emitting the gate line at the end of every response is mandatory, not optional.
+The gate stays "on" between turns; re-emitting it is mandatory, not optional.
 
-Why: in a long exchange the original gate line scrolls out of view, and the conversation can drift onto an unstated gate. Repeating it keeps the current gate visible in the latest response.
+Why: in a long exchange the original gate line scrolls out of view, and the conversation can drift onto an unstated gate. Repeating it keeps the current gate visible.
 
 Rules:
 - Re-emit the *same* gate line, verbatim. Do not paraphrase, shorten, or omit it across turns.
-- Update the gate line only when the gate's content actually changes (e.g., a blocker emerges during discussion, or the `Next` description has to change because the planned next step has changed). When updating, emit the new line in full at the end of that response; do not silently mutate the line across turns.
+- Update the gate line only when the gate's content actually changes (e.g., a blocker emerges during discussion, or the planned next step has changed and the `Next` description with it). When updating, emit the new line in full at the end of that response; do not silently mutate the line across turns.
 - Discussion is not a gate. Do not invent `⏳ GATE:` lines to describe local back-and-forth state — see "No fabricated gates" below.
 
 ### No fabricated gates
 
 `⏳ GATE:` lines only appear at gates the workflow's `## Gates` section defines, or at a properly emitted blocked gate. Do not invent new gate categories or labels to describe discussion state, partial completion, intermediate review, or anything else the guide's gate model doesn't already cover.
 
-If a `⏳ GATE:` line is needed that the guide doesn't currently define, that's a signal the guide is missing a gate — file it as a process improvement; don't paper over it with an ad-hoc gate.
+If a `⏳ GATE:` line is needed that the guide doesn't define, that's a signal the guide is missing a gate — file it as a process improvement; don't paper over it with an ad-hoc gate.
 
 ### Planned gates
 
@@ -77,7 +77,7 @@ Use:
 
 `⏳ GATE: Blocked: <reason>. Resolve and say "next" to continue.`
 
-Blocked gates may occur at any point in a workflow. They are not limited to the planned gates listed in a guide.
+Blocked gates may occur at any point in a workflow, not only at the planned gates listed in a guide.
 
 A guide whose work builds on more than one source, and whose job is not to decide between them, inlines one conflict sentence verbatim; the sanity scan checks it. A guide with a Discussion section uses the form in § Sub-bullet labels; any other uses this one, after its unexpected-blocker sentence:
 
@@ -100,7 +100,7 @@ Advance intent moves past the current gate. Common signals include:
 Rules:
 - Recognize advance intent as approval to move past a gate only after the agent has output a `⏳ GATE:` line.
 - Treat phrases like "we should...", "let's...", or "we'll..." as context-setting or discussion intent, not execution approval.
-- If the agent is not currently at a gate, do not infer workflow advancement from collaborative phrasing.
+- If the agent is not at a gate, do not infer workflow advancement from collaborative phrasing.
 
 ### Local approval vs advance intent
 
@@ -109,7 +109,7 @@ Some workflows use local working markers inside an active phase or discussion lo
 In those workflows:
 - Supervisor approval of a specific local item may authorize clearing that item's local marker (checking `- [ ]` to `- [x]` in a process artifact, or removing the 🟡 in code).
 - That local approval does **not** automatically count as advance intent for the whole workflow.
-- The workflow still advances phases only when it reaches a gate and the supervisor then gives advance intent there.
+- The workflow still advances phases only when the supervisor gives advance intent at a gate.
 
 Use a local approval model only when the workflow explicitly documents that narrower exception.
 
@@ -152,7 +152,7 @@ Two marker conventions coexist, chosen by artifact type:
 - **`- [ ]` / `- [x]` — process artifacts (default).** Markdown task-list checkboxes. Used in any markdown workflow document where the audit trail of completed items should remain visible: dev spec tasks, planning-doc discussion items, work-doc phase checklists, retro suggestions, ticket drafts, change lists, etc. Completion is a check, not a deletion — the artifact keeps a record of every resolved item.
 - **`🟡` — in-code progress only.** A literal 🟡 emoji embedded in source files (test code, application code) to mark sections, functions, or lines as TODO. Completion is **removal** of the marker — the file's remaining work is read by which 🟡s remain. The canonical case is the unit test planning workflow ([`unit-test-planning-guide.md`](../Test/unit-test-planning-guide.md)), where section MARKs and test functions are seeded with 🟡 during planning and the markers come off as tests are implemented and pass.
 
-The dividing line is the artifact: process artifacts use `- [ ]`; source files use 🟡. A workflow that produces both (the unit-testing family) uses both — `- [ ]` in the work document, 🟡 in the test files.
+A workflow that produces both artifact types (the unit-testing family) uses both — `- [ ]` in the work document, 🟡 in the test files.
 
 The rest of this section applies to both marker conventions unless noted.
 
@@ -195,7 +195,7 @@ Every marker must be individually updatable via a stable identifier on the same 
 Do not propagate markers up the hierarchy by accident:
 - Do NOT add a marker to a parent heading or line solely because it contains child bullets with markers.
 - Only put a marker on the specific unresolved item lines when the unresolved state belongs to those items.
-- A section or heading may carry a marker only when it intentionally tracks real gate/phase state for that section, not merely because child items remain open.
+- A section or heading may carry a marker only when it intentionally tracks real gate/phase state for that section.
 
 **Stable letter-led IDs** (`- [ ]` items):
 - Every `- [ ]` item carries a stable letter-led ID on the same line — `D01`, `T01`, `F01`, `S01`, etc.: a letter, then the number zero-padded to two digits (three past 99: `D100`), matching the spec IDs' `-01` form. The guide defines its prefix(es) to fit context (`D` for discussion, `T` for tasks/tickets, `F` for findings, `S` for suggestions).
@@ -207,7 +207,7 @@ For 🟡 in code, the identifier is whatever stable text already lives on the li
 **Formatting rules for `- [ ]` items:**
 - **Tight lists.** Where two or more `- [ ]` items sit under the same heading, leave no blank line between them. A blank line makes the list "loose," which pushes the checkbox onto its own line in some renderers; a tight list keeps the checkbox inline with the title.
 - **Content lines only.** Place the marker on the specific content line that needs attention — never on a heading, never as a roll-up on a parent. The marker count equals the number of real decisions or units of work.
-- **No checkbox inside a heading.** Markdown task lists are scoped to list items; `## - [ ] Foo` renders as plain text, not a checkbox. If a unit of work needs heading-shaped structure for its body, give it a stable-ID heading (`## Ticket: T01 <summary>`) and track state with a `- [ ]` list item elsewhere or with an inline status sub-bullet.
+- **No checkbox inside a heading.** Markdown task lists are scoped to list items; `## - [ ] Foo` renders as plain text. If a unit of work needs heading-shaped structure for its body, give it a stable-ID heading (`## Ticket: T01 <summary>`) and track state with a `- [ ]` list item elsewhere or with an inline status sub-bullet.
 
 Allowed stable identifiers (choose the best fit per artifact):
 - Dev spec tasks: `- [ ] T01 **Do thing**` (or similar)
@@ -223,7 +223,7 @@ Tooling expectation:
 
 ## Structured discussion items
 
-Workflows with a "discussion phase" — where the agent proposes and the supervisor refines or redirects — use a structured schema for each discussion item. This schema is canonical for any discussion-based workflow (dev specs authoring, UI Map architecture, UI Map implementation, etc.).
+Workflows with a "discussion phase" — where the agent proposes and the supervisor refines or redirects — use a structured schema for each discussion item, canonical for any discussion-based workflow (dev specs authoring, UI Map architecture, UI Map implementation, etc.).
 
 ### Item line
 
@@ -348,6 +348,12 @@ A gap and the log after D01 was decided:
 Every guide whose agent writes for people inlines this sentence verbatim at its Purpose's end (content-rule guides: in writing rules); the sanity scan checks it:
 
 > Everything you write for a person follows [`writing-style.md`](../Core/writing-style.md); read it before writing.
+
+## Recording inputs
+
+Inlined verbatim, once, before the first instruction to read inputs, in every guide whose artifact lists under `## Inputs` what it was built from; the sanity scan checks it:
+
+> `## Inputs` follows [`recording-inputs.md`](../Core/recording-inputs.md); read it before reading inputs.
 
 ## Project Addendum
 

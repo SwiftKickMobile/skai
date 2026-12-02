@@ -249,6 +249,7 @@ Turn open-ended feature input into a technical design whose primary review surfa
 - Guide [`Guides/DevSpecs/dev-specs-authoring.md`](Guides/DevSpecs/dev-specs-authoring.md)
 - Writing [`Guides/Core/writing-style.md`](Guides/Core/writing-style.md) — read before writing anything a person reads: how every sentence is written
 - Gaps [`Guides/Core/known-gaps.md`](Guides/Core/known-gaps.md) — read when an input carries a gap, or an item cannot be resolved because something outside the work is not yet known
+- Inputs [`Guides/Core/recording-inputs.md`](Guides/Core/recording-inputs.md) — read before reading an artifact's inputs: how each is recorded with the commit it was read at
 
 **Prerequisites:** Any useful input: a discussion, design, ticket, requirements, another specification, source code, or a combination.
 
@@ -264,6 +265,7 @@ Audit an approved dev specs design against the codebase, create its concrete tas
 - Guide [`Guides/DevSpecs/dev-specs-implementation.md`](Guides/DevSpecs/dev-specs-implementation.md)
 - Writing [`Guides/Core/writing-style.md`](Guides/Core/writing-style.md) — read before writing anything a person reads: how every sentence is written
 - Gaps [`Guides/Core/known-gaps.md`](Guides/Core/known-gaps.md) — read when an input carries a gap, or an item cannot be resolved because something outside the work is not yet known
+- Inputs [`Guides/Core/recording-inputs.md`](Guides/Core/recording-inputs.md) — read before reading an artifact's inputs: how each is recorded with the commit it was read at
 
 **Prerequisites:** A ready dev specs design and project build/test/runtime commands in [`skai/integration.md`](skai/integration.md).
 
@@ -279,6 +281,7 @@ Create or change the app's UI Map as an architecture artifact. Produces a change
 - Guide [`Guides/UIMap/ui-map-architecture.md`](Guides/UIMap/ui-map-architecture.md)
 - Writing [`Guides/Core/writing-style.md`](Guides/Core/writing-style.md) — read before writing anything a person reads: how every sentence is written
 - Gaps [`Guides/Core/known-gaps.md`](Guides/Core/known-gaps.md) — read when an input carries a gap, or an item cannot be resolved because something outside the work is not yet known
+- Inputs [`Guides/Core/recording-inputs.md`](Guides/Core/recording-inputs.md) — read before reading an artifact's inputs: how each is recorded with the commit it was read at
 - Hosting [`Guides/Core/artifact-hosting.md`](Guides/Core/artifact-hosting.md) — read when the artifact does not exist yet: which repository it goes in, and the README link
 - Example [`Guides/UIMap/ui-map-demo.md`](Guides/UIMap/ui-map-demo.md) -- a complete UI Map in YAML with its rendered diagram
 - Form factors [`Guides/UIMap/ui-map-form-factors.md`](Guides/UIMap/ui-map-form-factors.md) — read when the map declares `form_factors`, or the work adds a screen or route that differs by form factor
@@ -297,6 +300,7 @@ Execute or specify the structural code work needed to conform to the target UI M
 - Guide [`Guides/UIMap/ui-map-implementation.md`](Guides/UIMap/ui-map-implementation.md)
 - Writing [`Guides/Core/writing-style.md`](Guides/Core/writing-style.md) — read before writing anything a person reads: how every sentence is written
 - Gaps [`Guides/Core/known-gaps.md`](Guides/Core/known-gaps.md) — read when an input carries a gap, or an item cannot be resolved because something outside the work is not yet known
+- Inputs [`Guides/Core/recording-inputs.md`](Guides/Core/recording-inputs.md) — read before reading an artifact's inputs: how each is recorded with the commit it was read at
 - Form factors [`Guides/UIMap/ui-map-form-factors.md`](Guides/UIMap/ui-map-form-factors.md) — read when the map declares `form_factors`, or the work adds a screen or route that differs by form factor
 
 **Prerequisites:** The app codebase and an identifiable target map: either a ready change package at `skai/changes/<change-id>/ui-map/` (proposed map + render + architecture artifact) or the production map (`ui-map/ui-map.yaml` in the production artifacts root) for conformance work. Run mode (Plan vs Build) is inferred from context.
@@ -316,6 +320,7 @@ Draft requirements into a change package under `skai/changes/<change-id>/product
 - Writing [`Guides/Core/writing-style.md`](Guides/Core/writing-style.md) — read before writing anything a person reads: how every sentence is written
 - Requests [`Guides/Core/change-requests.md`](Guides/Core/change-requests.md) — read when a package's base is another package: filing, authoring and promoting a change request
 - Gaps [`Guides/Core/known-gaps.md`](Guides/Core/known-gaps.md) — read when an input carries a gap, or an item cannot be resolved because something outside the work is not yet known
+- Inputs [`Guides/Core/recording-inputs.md`](Guides/Core/recording-inputs.md) — read before reading an artifact's inputs: how each is recorded with the commit it was read at
 - Baseline [`Guides/ProductSpecs/product-specs-baseline.md`](Guides/ProductSpecs/product-specs-baseline.md) — read when authoring infers Baseline mode
 - Hosting [`Guides/Core/artifact-hosting.md`](Guides/Core/artifact-hosting.md) — read when the artifact does not exist yet: which repository it goes in, and the README link
 - Content rules [`Guides/ProductSpecs/product-specs-catalog.md`](Guides/ProductSpecs/product-specs-catalog.md) -- scopes, layout, indexes and glossary, IDs, writing style
@@ -357,6 +362,7 @@ Take a design change from an idea to a completed change package, authored agains
 - Guide [`Guides/Design/design-authoring.md`](Guides/Design/design-authoring.md)
 - Writing [`Guides/Core/writing-style.md`](Guides/Core/writing-style.md) — read before writing anything a person reads: how every sentence is written
 - Gaps [`Guides/Core/known-gaps.md`](Guides/Core/known-gaps.md) — read when an input carries a gap, or an item cannot be resolved because something outside the work is not yet known
+- Inputs [`Guides/Core/recording-inputs.md`](Guides/Core/recording-inputs.md) — read before reading an artifact's inputs: how each is recorded with the commit it was read at
 - Linked, read only when needed: [`Guides/Design/design-system-changes.md`](Guides/Design/design-system-changes.md) — for a package that adds, changes, renames or removes a style, value or component, and for a fix that changes nothing visible
 - Tool guide, loaded by the process guide: [`Guides/Design/figma-designer-guide.md`](Guides/Design/figma-designer-guide.md) for Figma, with three linked guides read only when needed: [`figma-designer-guide-form-factors.md`](Guides/Design/figma-designer-guide-form-factors.md) for several form factors, [`figma-designer-guide-design-system-changes.md`](Guides/Design/figma-designer-guide-design-system-changes.md) for a package that changes a style, variable or component, and [`figma-designer-guide-agent-tooling.md`](Guides/Design/figma-designer-guide-agent-tooling.md) for an agent editing the file
 
@@ -392,6 +398,7 @@ Draft design specs -- the rules joining a screen's design to the requirements: w
 - Writing [`Guides/Core/writing-style.md`](Guides/Core/writing-style.md) — read before writing anything a person reads: how every sentence is written
 - Requests [`Guides/Core/change-requests.md`](Guides/Core/change-requests.md) — read when a package's base is another package: filing, authoring and promoting a change request
 - Gaps [`Guides/Core/known-gaps.md`](Guides/Core/known-gaps.md) — read when an input carries a gap, or an item cannot be resolved because something outside the work is not yet known
+- Inputs [`Guides/Core/recording-inputs.md`](Guides/Core/recording-inputs.md) — read before reading an artifact's inputs: how each is recorded with the commit it was read at
 - Shape [`Guides/Core/spec-file-shape.md`](Guides/Core/spec-file-shape.md) — the file shape product specs and design specs share, and the `Bin/spec-tool.py` commands that validate, cross-reference and render it (cited by the content, authoring and promotion guides)
 - Gap footnotes [`Guides/Core/spec-file-gaps.md`](Guides/Core/spec-file-gaps.md) — read when a spec draft or a design change list carries a placeholder for an open gap: the footnote form, the spec tool's checks and the page
 - Hosting [`Guides/Core/artifact-hosting.md`](Guides/Core/artifact-hosting.md) — read when the artifact does not exist yet: which repository it goes in, and the README link
@@ -629,7 +636,7 @@ history and agreement between the packaged Mac resolver and portable Python reso
 app before testing changes to its source. UI appearance and interactions are checked manually.
 
 Each tool's automated test lives in [internal/tests/tools](internal/tests/tools), one folder per tool
-([spec-tool](internal/tests/tools/spec-tool/test.py), [design-tool](internal/tests/tools/design-tool/test.py), [figma-page-check](internal/tests/tools/figma-page-check/test.py), [ui-map-render](internal/tests/tools/ui-map-render/test.py),
+([spec-tool](internal/tests/tools/spec-tool/test.py), [design-tool](internal/tests/tools/design-tool/test.py), [figma-page-check](internal/tests/tools/figma-page-check/test.py), [ui-map-render](internal/tests/tools/ui-map-render/test.py), [input-path](internal/tests/tools/input-path/test.py),
 [skai-configuration](internal/tests/tools/skai-configuration/test.sh)); run it after changing that tool.
 Skill tests used while refining a skill live in [internal/tests/skills](internal/tests/skills/skill-tests.md).
 

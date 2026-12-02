@@ -2,7 +2,7 @@ Managed-By: skai
 Managed-Id: guide.ui-map-architecture
 Managed-Source: Guides/UIMap/ui-map-architecture.md
 Managed-Adapter: repo-source
-Managed-Updated-At: 2026-11-26
+Managed-Updated-At: 2026-12-01
 
 # UI Map Architecture
 
@@ -27,7 +27,7 @@ Everything you write for a person follows [`writing-style.md`](../Core/writing-s
 
 ## The architecture change artifact
 
-One document, `ui-map-architecture.md`, in the package: `skai/changes/<change-id>/ui-map/`, or a request's `ui-map/` sub-package. A request lists its base first under `## Inputs`.
+One document, `ui-map-architecture.md`, in the package: `skai/changes/<change-id>/ui-map/`, or a request's `ui-map/` sub-package. `## Inputs` follows [`recording-inputs.md`](../Core/recording-inputs.md); read it before reading inputs.
 
 If the change ID is clear from the user's input, use it. If not, do not create the artifact yet. Ask inline for the change ID, propose a short kebab-case default when possible, and wait. When deriving a proposal from the current branch, use only the final path component, not the full branch path; for example, `work/billing-ui` proposes `billing-ui`. Once the change ID is resolved, create the artifact at its final path.
 
@@ -183,7 +183,7 @@ Keep each discussion item scoped to one map decision. If expressing the map surf
 
 Place a marker on the specific content line that needs input — never on a heading, never as a roll-up on a parent. The marker count equals the number of real decisions.
 
-Use `###` subsections only for actual Discussion topics: one or more `D#` items, or retained resolved items that still explain the current map. Do not create `###` headings merely to restate fully specified input. Capture fully specified input in `## Inputs`, `## Provisional preview`, `## Assumptions and TODOs`, and `## Map Changes` instead.
+Use `###` subsections only for actual Discussion topics: one or more `D#` items, or retained resolved items that still explain the current map. Do not create `###` headings merely to restate fully specified input. Capture fully specified input in `## Provisional preview`, `## Assumptions and TODOs`, and `## Map Changes` instead.
 
 **Empty Discussion state:** If drafting or updating produces no `D#` items, and there are no retained resolved items that still explain the current map, leave `## Discussion` as one plain paragraph saying that nothing needs the supervisor's decision and that the proposed map is ready to review on the preview: "No choice here needs your decision; the proposed map is on the preview for review." Omit it whenever `## Discussion` contains any `D#` items.
 
@@ -191,7 +191,7 @@ Use `###` subsections only for actual Discussion topics: one or more `D#` items,
 
 - *Baseline map* — summarize the Goal and Inputs, then encode the map the inputs describe, seeding Discussion only as the rules above say. If the input directly names the app structure, feature areas, screens, and route relationships, encode that structure without asking the supervisor to approve the straightforward translation; the rendered preview is the review surface for feedback.
 - *Scoped map change* — summarize the active scope and current map context, then seed Discussion only for decisions needed to express that map change.
-- *Reopen* — summarize the new input and its evidence in Goal/Inputs. Input that is coherent and fully specified — a map change the supervisor approved in implementation included — updates the provisional preview and drafts no *new* discussion items; seed one only when map representation requires a real decision. Retain the artifact's existing resolved items that still explain the current map or that a map change item cites (`D#`).
+- *Reopen* — summarize the new input and its evidence where they apply. Input that is coherent and fully specified — a map change the supervisor approved in implementation included — updates the provisional preview and drafts no *new* discussion items; seed one only when map representation requires a real decision. Retain the artifact's existing resolved items that still explain the current map or that a map change item cites (`D#`).
 - If the inputs fully specify the map, draft no new items. Use the empty Discussion state only when the section has no retained resolved items.
 - If the request drifts into app-code tasks, file moves, build steps, or implementation sequencing, record only the map fact that matters; leave execution details out of this artifact.
 

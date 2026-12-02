@@ -157,6 +157,12 @@
       "tags": ["core"]
     },
     {
+      "id": "tool.input-path",
+      "type": "tool",
+      "sourcePath": "Bin/input-path.py",
+      "tags": ["core"]
+    },
+    {
       "id": "tool.figma-page-check",
       "type": "tool",
       "sourcePath": "Bin/figma-page-check.js",
@@ -190,6 +196,12 @@
       "id": "guide.known-gaps",
       "type": "guide",
       "sourcePath": "Guides/Core/known-gaps.md",
+      "tags": ["core"]
+    },
+    {
+      "id": "guide.recording-inputs",
+      "type": "guide",
+      "sourcePath": "Guides/Core/recording-inputs.md",
       "tags": ["core"]
     },
     {

@@ -26,6 +26,8 @@ skai/
 
 `<change-id>` groups related work. Each `<type>` folder is one independent package; the parent is a grouping directory, not a package. Current types are `product-specs`, `ui-map`, `design` and `design-specs`. Add future types here when defining their workflows. Each type owns all its drafts, review and execution artifacts, evidence and working documents (its `working-docs/` folder, per `Guides/Core/working-doc-conventions.md`) under its folder. Do not share evidence at the grouping-directory level.
 
+Snapshots of sources held in no repository sit outside the packages, in `skai/inputs/` beside `changes/` and `promoted/`, shared by every package and never archived (`Guides/Core/recording-inputs.md`).
+
 Use a short, stable kebab-case change ID. Use a supplied ID; if it is unclear, propose one and obtain supervisor resolution before creation. When deriving a proposal from a branch, use its final component (`work/billing-ui` → `billing-ui`). Reuse the ID for related types, including in different canonical repositories, and link their resolved locations. Do not reuse a promoted ID/type pair for a new proposal.
 
 Ordinary conformance or execution work with no proposed canonical change belongs in `skai/working-docs/<session-name>/`, following `Guides/Core/working-doc-conventions.md`. It does not create a change package just to record that canon is unchanged.
