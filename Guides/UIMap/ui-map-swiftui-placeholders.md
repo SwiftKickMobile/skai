@@ -2,7 +2,7 @@ Managed-By: skai
 Managed-Id: guide.ui-map-swiftui-placeholders
 Managed-Source: Guides/UIMap/ui-map-swiftui-placeholders.md
 Managed-Adapter: repo-source
-Managed-Updated-At: 2026-11-11
+Managed-Updated-At: 2026-12-02
 
 # UI Map — SwiftUI Placeholder Scenes
 
@@ -235,7 +235,7 @@ A newly scaffolded scene models no inputs: no variant enum for `implements`, no 
 
 ## Reaching a scene from a real screen
 
-> **TODO (deferred).** No concrete entry-trigger API exists yet; until `SKAISwiftUI` or project conventions provide it, this whole route, a real screen's tab bar included, is deferred: STOP in Discussion before Code Changes under the implementation guide's *Finding disposition*. Never hand-roll or omit the trigger.
+> **Not built yet.** No concrete entry-trigger API exists yet; until `SKAISwiftUI` or project conventions provide it, this whole route, a real screen's tab bar included, is deferred: STOP in Discussion before Code Changes under the implementation guide's *Finding disposition*. Never hand-roll or omit the trigger.
 
 Once it exists, reaching a scaffolded scene from a **real** (non-placeholder) screen injects up to two pieces into that file, each stamped with the change-id scaffold marker (`// 🟡 UI Map scaffold <change-id>`) for feature work to find and remove:
 

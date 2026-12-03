@@ -2,7 +2,7 @@ Managed-By: skai
 Managed-Id: guide.ui-map-compose-placeholders
 Managed-Source: Guides/UIMap/ui-map-compose-placeholders.md
 Managed-Adapter: repo-source
-Managed-Updated-At: 2026-11-11
+Managed-Updated-At: 2026-12-02
 
 # UI Map — Compose Multiplatform Placeholder Scenes
 
@@ -253,7 +253,7 @@ A newly scaffolded scene models no inputs: no variant for `implements`, no param
 
 ## Reaching a scene from a real screen
 
-> **TODO (deferred).** The real-screen entry trigger for Compose is deferred to separate work; none is built yet.
+> **Not built yet.** The real-screen entry trigger for Compose is deferred to separate work.
 
 Until it lands or project conventions provide a compatible trigger, routing a new scene from an existing **real** screen, a tab added to a real screen's bar included, has no defined code mapping: STOP in Discussion before Code Changes under the implementation guide's *Finding disposition*. Do not hand-roll or omit the trigger.
 

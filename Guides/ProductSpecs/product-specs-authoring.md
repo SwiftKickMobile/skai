@@ -2,7 +2,7 @@ Managed-By: skai
 Managed-Id: guide.product-specs-authoring
 Managed-Source: Guides/ProductSpecs/product-specs-authoring.md
 Managed-Adapter: repo-source
-Managed-Updated-At: 2026-12-01
+Managed-Updated-At: 2026-12-02
 
 # Product Specs Authoring
 
@@ -14,7 +14,7 @@ Draft product requirements in a **change package**, settle questions with the su
 it to promote.
 
 Edit only the package, drafts and input snapshots, not canon. Adjacent findings go in Discussion if they affect
-requirement decisions, Assumptions and TODOs if nonblocking, Out of scope if excluded;
+requirement decisions, Assumptions if nonblocking, Out of scope if excluded;
 adjacent edits need separate authorization. Before drafting, read
 [`product-specs-catalog.md`](product-specs-catalog.md) for content rules;
 [`product-specs-artifacts.md`](product-specs-artifacts.md) for packages and change items;
@@ -59,7 +59,7 @@ delete or split files; retirement edits a requirement in its file. Needed splits
 ## Mode                   Baseline | Scoped change
 ## Discussion             open questions and decisions
 ## Requirement Changes    typed change items, kept current as the drafts change
-## Assumptions and TODOs  what the drafts assume; notes needing no decision; may be empty
+## Assumptions            what the drafts assume; notes needing no decision; may be empty
 ## Out of scope           excluded work; may be empty
 ## Verification           one evidence line per check and per reference sweep
 ## Decision Log
@@ -189,7 +189,7 @@ meaning changes, is drafted first, in `domains/` and the glossary, and brought t
 `[Proposal]` item naming them: an open non-gap item holds behavior depending on them at the
 blocked gate, `auto` included; one the supervisor has settled is recorded
 as *Resolution*'s checked item and drafting continues. An inventory finding every concept
-in the base says so under `## Assumptions and TODOs`. ❌ sharing requirements
+in the base says so under `## Assumptions`. ❌ sharing requirements
 drafted before the base had a Collaborator, each rewritten once it landed · ✅ Collaborator
 and its roles confirmed, then the sharing behavior on them.
 
@@ -287,7 +287,7 @@ add new differences, remove vanished ones.
 
 ## Completion
 
-After the Discussion gate advances, update `## Assumptions and TODOs` and `## Out of scope`,
+After the Discussion gate advances, update `## Assumptions` and `## Out of scope`,
 validate and render once more, say whether promotion can follow now or waits on shipping (promotion's
 *When promotion happens*), then end with `🏁 Complete. Let me know if anything needs adjustment.`
 

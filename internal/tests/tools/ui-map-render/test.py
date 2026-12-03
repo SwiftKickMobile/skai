@@ -44,6 +44,19 @@ class DemoRender(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(output.read_text().rstrip("\n"), fenced_block(guide, "mermaid").rstrip("\n"))
 
+    def test_a_map_with_a_todo_is_refused(self):
+        yaml = fenced_block(DEMO.read_text(), "yaml")
+        self.assertIn("            - welcome:\n", yaml)
+        for name, text in (("todos", yaml + "\ntodos:\n  - note: \"Later\"\n"),
+                           ("todo", yaml.replace("            - welcome:\n", "            - welcome:\n                todo: true\n", 1))):
+            with self.subTest(name), tempfile.TemporaryDirectory() as directory:
+                source = Path(directory) / "map.yaml"
+                source.write_text(text)
+                result = subprocess.run(["uv", "run", "--quiet", str(RENDERER), str(source), "-o", str(Path(directory) / "map.mmd")],
+                                        capture_output=True, text=True)
+                self.assertNotEqual(result.returncode, 0, "the map format has no TODOs")
+                self.assertIn(f"'{name}'", result.stderr)
+
 
 class HtmlPage(unittest.TestCase):
     def render_at(self, directory, relative):

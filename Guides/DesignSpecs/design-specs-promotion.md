@@ -2,7 +2,7 @@ Managed-By: skai
 Managed-Id: guide.design-specs-promotion
 Managed-Source: Guides/DesignSpecs/design-specs-promotion.md
 Managed-Adapter: repo-source
-Managed-Updated-At: 2026-11-26
+Managed-Updated-At: 2026-12-02
 
 # Design Specs Promotion
 
@@ -145,7 +145,7 @@ Use readiness output as evidence for tool-covered checks; inspect the rest.
   marks and labeled known differences beside contracts. Keep the approved diff; do not render
   after writing. Into a package, per `change-requests.md`: append entries to its
   `## Spec Changes`, fold footnotes and base-item decisions, and name the request in
-  Assumptions and TODOs; validate the base, whose author reconciles its list on reopen. Record the outcome; repair mechanically, never reword; check `C3`
+  Assumptions; validate the base, whose author reconciles its list on reopen. Record the outcome; repair mechanically, never reword; check `C3`
   only on confirmed success.
 - `C4 Archive the package` — *Archive the Package* below; promotion completes only after verified
   write and archival.

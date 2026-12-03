@@ -20,7 +20,7 @@ The listed Inputs determine the designs; review them on `CR-001 — Pin Menu`.
   - **Justification** Base decision: D01
   [^1]: **Gap:** base D02. Placeholder: the menu's pinned group does not collapse.
 
-## Assumptions and TODOs
+## Assumptions
 
 - None.
 

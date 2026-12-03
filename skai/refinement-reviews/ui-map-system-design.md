@@ -353,3 +353,5 @@ The other UI Map guides keep pointing to `ui-map-guide.md` for the default rende
 **Revised 2026-11-18 (supervisor, skai#144):** the renderer reads the spec catalogs from the project's production artifacts root setting, and the production map is `ui-map/ui-map.yaml` in that root (`artifact-location-design.md`, Amendment 2026-11-18). `--specs` is gone: a change package's page is rendered with its folder and page only.
 
 **Caps (supervisor, 2026-11-18, skai#144 pass, after round 4):** `ui-map-guide.md` **17,850** (was 17,370; the 2026-11-12 pass's change package paragraph went over it without a cap proposal; 17,889 settled); `ui-map-architecture.md` **37,050** (was 36,980; 37,058 settled).
+
+Amended 2026-12-02 (skai#119; standard: [`no-todos-design.md`](no-todos-design.md)): the map format has no `todos:` list and no `todo` scene flag, and the architecture artifact has no `## Deferrals` section. Its section for assumptions is `## Assumptions`. Map work that is put off is a change request. This replaces "Defer is a resolution direction, tracked by a map TODO and a Deferrals section" and "Top-level `todos:` are not rendered" above.

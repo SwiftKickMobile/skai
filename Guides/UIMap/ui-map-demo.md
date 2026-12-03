@@ -2,7 +2,7 @@ Managed-By: skai
 Managed-Id: guide.ui-map-demo
 Managed-Source: Guides/UIMap/ui-map-demo.md
 Managed-Adapter: repo-source
-Managed-Updated-At: 2026-11-12
+Managed-Updated-At: 2026-12-02
 
 # UI Map Demo
 
@@ -32,8 +32,7 @@ domains:
       - login:
           nav:
             - welcome:
-                todo: true
-                note: "Onboarding flow not yet built"
+                note: "Shown after the first sign-in"
 
   library:                                # collapsed
     tab:
@@ -81,10 +80,6 @@ domains:
 common:
   - web:
       implements: [privacy_policy, terms_of_service]
-
-todos:
-  - scope: folders
-    note: "Subfolder navigation planned for v2"
 ```
 
 ## Mermaid render
@@ -198,7 +193,7 @@ flowchart LR
     impl_web[/"Implements: Privacy Policy, Terms Of Service"/]
     impl_web -.- web
 
-    note_welcome@{ shape: tag-rect, label: "Onboarding flow not yet built" }
+    note_welcome@{ shape: tag-rect, label: "Shown after the first sign-in" }
     note_welcome -.- welcome
     note_library@{ shape: tag-rect, label: "Profile and Search open from the Library toolbar" }
     note_library -.- library_modal
@@ -214,7 +209,7 @@ flowchart LR
     ffroute_notes_composite -.- notes_composite
 
     classDef app_domain fill:#8AD1FA,stroke:#8AD1FA,color:#231f20,filter:none
-    class leg_app,app,login app_domain
+    class leg_app,app,login,welcome app_domain
     classDef library_domain fill:#EFD74E,stroke:#EFD74E,color:#231f20,filter:none
     class leg_library,library,notes,folders,trash library_domain
     classDef note_domain fill:#FE9CA8,stroke:#FE9CA8,color:#231f20,filter:none
@@ -223,8 +218,6 @@ flowchart LR
     class leg_other,profile,search,editor other_domain
     classDef common_domain fill:#D39AE7,stroke:#D39AE7,color:#231f20,filter:none
     class leg_common,web common_domain
-    classDef app_todo fill:#8AD1FA4C,stroke:#8AD1FA,stroke-width:2px,color:#231f20,filter:none
-    class welcome app_todo
     classDef pointer fill:#bdbdbd,stroke:#bdbdbd,color:#231f20,filter:none
     class note_at_notes_composite,search_at_note_modal pointer
     classDef mutex fill:#ffffff,stroke:#999,stroke-dasharray:10 5,filter:none
@@ -254,7 +247,7 @@ flowchart LR
 - **`Implements:` callouts.** Right-leaning parallelograms attached to the abstract scene via a dashed connector, with single-line comma-separated implementations. Fill matches the attached scene's domain color.
 - **Modal-style callouts.** The project declares a `modal_styles` vocabulary; each scene reached by a modal route tags itself with a `modal_style`. For every modal wrapper, the render emits a callout — a parallelogram styled like the mutex wrapper (white fill, dashed gray border) — listing each destination and its bolded style on a single comma-separated line. The callout annotates the wrapper, not any one scene.
 - **Form factors.** The map declares `form_factors: [phone, tablet]`. `Outline` exists on tablets only, so its label reads `Outline · tablet`. `Note` is pushed from `Notes` on a phone and shown beside it on a tablet: two routes, each a `to:` entry with its own `form_factor`, so the render draws Note in full under the first and a gray pointer under the second, and a callout on each route box names its form factors. `Tag Picker`'s modal style differs by form factor, so the modal-style callout lists both.
-- **TODO scenes and notes.** `Welcome` is flagged `todo: true` in YAML. A TODO scene keeps its domain identity but signals the unimplemented state: full-opacity domain color as a 2px stroke, with the domain color at 0.3 alpha as the fill. `Welcome` also has a `note:` rendering as a pale-yellow sticky-note callout (a `tag-rect` shape). The two are independent — a scene can have either, both, or neither.
+- **Notes.** `Welcome` has a `note:` rendering as a pale-yellow sticky-note callout (a `tag-rect` shape).
 - **Container-attached notes.** A `notes:` entry on a scene can use `at: <route-kind>` to attach to a route container (wrapper) rather than the scene itself.
 - **Left-to-right layout.** The render is `flowchart LR`, laid out by Mermaid's ELK engine with simple node placement: depth runs left to right and siblings stack top to bottom, so a deep map stays compact rather than very wide.
 - **Auto-layout caveat.** Mermaid lays out the graph automatically; positions won't match the FigJam exactly. Topology, grouping, and edge labels match; relative positions within a domain are the renderer's choice. In particular, the order of screens within a group follows the layout's effort to minimise crossing lines, not the order written in the YAML.

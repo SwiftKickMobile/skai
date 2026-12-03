@@ -2,7 +2,7 @@ Managed-By: skai
 Managed-Id: guide.ui-map-guide
 Managed-Source: Guides/UIMap/ui-map-guide.md
 Managed-Adapter: repo-source
-Managed-Updated-At: 2026-11-18
+Managed-Updated-At: 2026-12-02
 
 # UI Map Guide
 
@@ -59,10 +59,6 @@ domains:
 
 common:                    # optional
   - <scene>
-
-todos:                     # optional
-  - scope: <scene-id>
-    note: "..."
 ```
 
 - `version`: integer, currently always `1`.
@@ -71,7 +67,6 @@ todos:                     # optional
 - `form_factors`: optional project vocabulary of form factors (phone, tablet, …). When the map declares it, or your work adds a screen or route that differs by form factor, read [`ui-map-form-factors.md`](ui-map-form-factors.md).
 - `domains`: top-level grouping. Each key is a domain ID; each value is either a *collapsed* or *non-collapsed* domain (see below).
 - `common`: optional list of domain-agnostic scenes (e.g. a reusable Web component) shared across the app.
-- `todos`: optional list of cross-cutting TODOs not tied to a single scene.
 
 ### Domains
 
@@ -116,7 +111,6 @@ Scene body fields (optional unless the route context requires them):
 | `modal_style` | Presentation style when reached by a modal route (one of the project's `modal_styles`) |
 | `implements` | Variant identifiers for an abstract scene |
 | `platform` | Platform scoping (`android`, `ios`, …) |
-| `todo` | Boolean — scene is unimplemented |
 | `note` | Single free-text annotation |
 | `notes` | Multiple annotations (with optional `at:` for container attachment) |
 | `primary_parent` | Visual canonical parent (for a scene reached from several parents) |
@@ -225,7 +219,7 @@ app:                       # reaches login by both child and modal
 
 ### Annotations
 
-Four annotation types, all optional and independent:
+Three annotation types, all optional and independent:
 
 **`implements`** — Concrete variants of an abstract scene:
 
@@ -234,23 +228,15 @@ web:
   implements: [privacy_policy, terms_of_service]
 ```
 
-**`todo`** — Boolean flag: the scene's routing or feature work is incomplete. The scene is still part of the map and is still built (scaffolded) — `todo` flags the unfinished routing/feature, not exclusion. Build what's defined.
-
-```yaml
-verify:
-  todo: true
-```
-
 **`note` / `notes`** — Free-text annotations. Single shorthand or list of items:
 
 ```yaml
 verify:
-  todo: true
-  note: "iOS implementation missing"
+  note: "Verification follows sign-in"
 
 library:
   notes:
-    - "Subfolder support planned for v2"
+    - "Notes and Folders share the tab bar"
     - at: modal
       text: "Profile and Search open from the Library toolbar"
 ```
@@ -280,19 +266,6 @@ common:
 ```
 
 References to common scenes from inside domains work the same as cross-domain references: by ID.
-
-### Top-level `todos:`
-
-For TODOs that don't naturally attach to a single scene (e.g., architectural concerns, cross-cutting refactors), use the top-level `todos:` list:
-
-```yaml
-todos:
-  - scope: folders_tab
-    note: "Subfolder navigation planned for v2"
-  - note: "Migrate analytics tracking to new framework"
-```
-
-`scope` is optional. For scene-specific TODOs, prefer the scene-level `todo: true` flag with an accompanying `note:`.
 
 ### Schema reference
 
@@ -338,7 +311,7 @@ The sections above define the format; these are the conventions that make a map 
 
 - **Reused scenes have one home.** A scene reached from more than one parent is defined once — as a domain root, in a domain's `scenes:` list, or in `common:` — and referenced by id from each parent; set `primary_parent` to choose its visual home. Never copy a scene's body to a second place.
 - **`common:` is only for domain-agnostic scenes.** Use `common:` for a scene with no feature identity — one that could render anything, like a web view that displays any URL. A *feature* scene that happens to be reused across domains stays in a domain with `primary_parent`; it does not belong in `common:`.
-- **Display and data states are notes, not structure.** Empty, populated, loading, and error are states of one scene — not separate scenes, routes, or `implements` variants. Capture them with `note`/`notes` (or a map TODO); reserve `implements` for genuinely distinct variants of an abstract scene.
+- **Display and data states are notes, not structure.** Empty, populated, loading, and error are states of one scene — not separate scenes, routes, or `implements` variants. Capture them with `note`/`notes`; reserve `implements` for genuinely distinct variants of an abstract scene.
 - **Route kind reflects the actual presentation.** Read `nav`/`modal`/`composite`/`tab`/`child` from how a destination is really presented — not from vague wording ("appears", "available from", "can access") and not from an enum's name. Use `modal` when the source says modal/sheet/dialog/popover/full-screen; use `nav` when it says pushed/opens detail/drills in/links to. When the basis is genuinely ambiguous, treat it as a decision to raise, not a guess to bury.
 - **Every modal destination has a `modal_style`, on the scene.** A scene presented modally carries one required `modal_style` at its canonical home — it describes the destination, not the route — and implementation must use it.
 

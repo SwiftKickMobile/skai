@@ -2,7 +2,7 @@ Managed-By: skai
 Managed-Id: guide.design-authoring
 Managed-Source: Guides/Design/design-authoring.md
 Managed-Adapter: repo-source
-Managed-Updated-At: 2026-12-01
+Managed-Updated-At: 2026-12-02
 
 # Design Authoring
 
@@ -45,7 +45,7 @@ update freely; promotion archives each type independently.
 ## Inputs                 draft sources
 ## Discussion             open questions and decisions
 ## Design Changes         live typed change list
-## Assumptions and TODOs  what the designs assume; notes needing no decision; filed requests
+## Assumptions            what the designs assume; notes needing no decision; filed requests
 ## Out of scope           excluded work; may be empty
 ## Decision Log
 ```
@@ -58,7 +58,7 @@ they never overlap; after it, a decision is drawn as it is made (*Resolution*):
 1. **Discussion.** Items are raised and resolved. No new frame is drawn.
 2. **Mockups.** The agent draws or adjusts in the design file; the supervisor reviews the designs.
    If the supervisor, asked at the tool-access blocked gate, rules no mockups can be drawn,
-   record it under `## Assumptions and TODOs`; nothing is drawn, and the Design Changes list
+   record it under `## Assumptions`; nothing is drawn, and the Design Changes list
    stands in for the drawings below.
 
 ## Gates
@@ -278,8 +278,7 @@ Several changes: sub-IDs:
 
 On Review's `next`, reconcile drawings against every input but the base; route each input the
 decisions changed as the supervisor picked, with drafts, per `change-requests.md`. Update
-`## Assumptions and TODOs` and `## Out of scope`; name requests or needs, outcomes and downstream
-work owed (design specs, say). End with
+`## Assumptions` and `## Out of scope`; name requests or needs and their outcomes. End with
 `🏁 Complete. Let me know if anything needs adjustment.` Invoke promotion separately.
 
 ## Artifact maintenance

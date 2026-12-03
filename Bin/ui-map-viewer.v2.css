@@ -95,7 +95,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .nb.ph { background: color-mix(in oklab, var(--ink) 5%, var(--surface)); box-shadow: none; }
 .nb.ph .nm { font: var(--type-body-medium); line-height: 14px; color: var(--dim); }
 .nb.ph .icons { color: var(--faint); }
-.nb.todo { --bc: color-mix(in oklab, var(--orange) 50%, var(--line2)); }
 .dag.tight .nb .nm { font-size: 11px; }
 .dag.focus .nb { opacity: .28; }
 .dag.focus .nb.near { opacity: 1; --bc: color-mix(in oklab, var(--cyan) 55%, var(--line2)); }

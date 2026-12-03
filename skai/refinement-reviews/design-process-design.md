@@ -542,3 +542,5 @@ The guides today say where things go and how a change is recorded. This amendmen
 **Caps (supervisor, 2026-11-17, after the proposal review and the compression review; a little under the compressed sizes):** `design-authoring.md` **18,900** (compressed 18,905; was 16,650); `design-promotion.md` **13,350** holds (13,345); `design-system-changes.md` **5,700** (5,716); `design-cleanup.md` **1,800** (1,817).
 
 **Cap (supervisor, 2026-11-18, skai#144 pass):** `design-authoring.md` **18,900** holds (18,857 settled).
+
+Amended 2026-12-02 (skai#119; standard: [`no-todos-design.md`](no-todos-design.md)): the authoring artifact's section is `## Assumptions`, and completion no longer lists downstream work owed.

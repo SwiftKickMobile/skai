@@ -2,7 +2,7 @@ Managed-By: skai
 Managed-Id: guide.design-specs-authoring
 Managed-Source: Guides/DesignSpecs/design-specs-authoring.md
 Managed-Adapter: repo-source
-Managed-Updated-At: 2026-12-01
+Managed-Updated-At: 2026-12-02
 
 # Design Specs Authoring
 
@@ -45,7 +45,7 @@ delete none. Restructure via `move` items; keep unmoved source content.
 ## Mode                   Baseline | Scoped change
 ## Discussion             open questions and decisions
 ## Spec Changes           typed change items, kept current as the drafts change
-## Assumptions and TODOs  what the drafts assume; notes needing no decision; may be empty
+## Assumptions            what the drafts assume; notes needing no decision; may be empty
 ## Out of scope           excluded work; may be empty
 ## Verification           one evidence line per check and per reference sweep
 ## Decision Log
@@ -250,7 +250,7 @@ difference; add new differences, remove vanished ones. Never reset the section.
 
 ## Completion
 
-After the Discussion gate advances: update Assumptions/TODOs and Out of scope, validate and render
+After the Discussion gate advances: update Assumptions and Out of scope, validate and render
 once more, then emit `🏁 Complete. Let me know if anything needs adjustment.`
 
 Promotion is invoked separately; implementation and design state beyond `V5` are irrelevant.

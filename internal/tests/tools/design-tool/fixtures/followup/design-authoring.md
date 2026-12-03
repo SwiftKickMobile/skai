@@ -20,7 +20,7 @@ The listed Inputs determine the designs.
   - **Justification** Supervisor input
   [^1]: **Gap:** base D02. Placeholder: the menu's pinned group does not collapse.
 
-## Assumptions and TODOs
+## Assumptions
 
 - None.
 

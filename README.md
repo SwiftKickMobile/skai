@@ -291,7 +291,7 @@ Create or change the app's UI Map as an architecture artifact. Produces a change
 **Phases:**
 
 1. **Discussion.** Agent digests the inputs, drafts topic-organized map decisions with inline `- [ ]` items (questions, proposals, tradeoffs), and maintains a provisional proposed map and render as soon as there is enough structure to review. The preview reflects the agent's current recommendations and is updated as decisions change. Gate: supervisor resolves every discussion item.
-2. **Map changes.** Agent diffs the frozen base against the reviewed proposal, records the differences as typed map-change items grouped by domain, finalizes deferrals and assumptions/TODOs, and validates and renders the finished proposal. Ends with `🏁 Complete.` once the valid architecture package is in place.
+2. **Map changes.** Agent diffs the frozen base against the reviewed proposal, records the differences as typed map-change items grouped by domain, finalizes assumptions, and validates and renders the finished proposal. Ends with `🏁 Complete.` once the valid architecture package is in place.
 
 ### UI Map implementation (skill `skai-ui-map-implementation`)
 
@@ -372,7 +372,7 @@ Take a design change from an idea to a completed change package, authored agains
 
 1. **Discussion.** Agent seeds topic-organized `- [ ]` items for the decisions it needs -- a proposed departure from the base, something that looks like a defect, an open product question -- each with a written recommendation. Nothing new is drawn. Gate: supervisor resolves each item. If the supervisor rules at the tool-access blocked gate that no mockups can be drawn, the typed Design Changes list, written from the decisions, stands in for the drawings from here on.
 2. **Mockups.** Agent draws each distinct change, in as few frames as show it, on the change page or request section and keeps the Design Changes list current with the drawings (a heading per screen in canvas order, one `V<n>` entry per frame with add / modify / remove, a description and a justification, several changes to one frame as numbered sub-changes); before the review gate it runs the tool guide's structure check and a three-part check of coverage, reuse and sample data. Supervisor reviews the drawings and the rendered list. Feedback goes into the designs; anything needing a decision is parked and opens the next Discussion phase. Gate: "next" is the supervisor's approval.
-3. **Completion.** Agent reconciles the drawings against every input but the base and, routes each input the decisions changed as the supervisor picked, an edit in that input's own process or a change request, with drafts; names what the package owes downstream. Ends with `🏁 Complete.`
+3. **Completion.** Agent reconciles the drawings against every input but the base and, routes each input the decisions changed as the supervisor picked, an edit in that input's own process or a change request, with drafts. Ends with `🏁 Complete.`
 
 ### Design promotion (skill `skai-design-promotion`)
 

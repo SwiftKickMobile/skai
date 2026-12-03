@@ -27,10 +27,10 @@ planning or implementation. Readiness requires:
 
 - `## Discussion` has no unchecked non-gap items. A gap on an input you rely on, or an item of yours that cannot be resolved because something outside this work is not yet known, is handled per [`known-gaps.md`](../Core/known-gaps.md).
 - `## API Sketch` and `## Implementation Design` are present.
-- No assumption or TODO blocks implementation planning.
+- No assumption blocks implementation planning.
 - Every required sibling architecture artifact is ready.
 
-An assumption or TODO blocks if being wrong would change a resolved discussion decision (`D#`) or the
+An assumption blocks if being wrong would change a resolved discussion decision (`D#`) or the
 API Sketch; otherwise record a non-blocking note.
 
 If the design fails readiness, load Dev Specs Authoring to reopen it and end at its Discussion gate.
@@ -73,7 +73,6 @@ Use this shape:
 ## Goal
 ## Inputs
 ## Task List
-## Deferrals                              when present
 ```
 
 ### Task format
@@ -92,17 +91,13 @@ Omit `Disposition` for owned work and `Touches` or detailed `Work` when they add
 Do not force a subtask count. Order tasks by dependency with `T#` IDs; never renumber them.
 Removing a task retires its ID.
 
-Map every in-scope design obligation to a task or explicit deferral/handoff. Each task names what it
+Map every in-scope design obligation to a task. Each task names what it
 realizes, with observable completion criteria beyond code existing or the project building.
 Verification proves those outcomes as directly as available tooling permits.
 
-`## Deferrals` lists only in-scope obligations the supervisor approves leaving undone at the
-implementation-plan gate. Later deferrals change scope and block for renewed plan approval. Keep
-handoffs as tasks with a Disposition; do not duplicate them here.
-
 After plan approval, you may add, split, or reorder tasks without another gate if approved design,
 scope, outcomes, and verification standards stay unchanged; record the reason in the artifact.
-Changes to scope, `Done when`, required Verification, or a deferral require proposing the exact edit
+Changes to scope, `Done when` or required Verification require proposing the exact edit
 at the implementation-plan gate and applying it only after approval. Changes to approved design/API
 return to Design. Checkbox and evidence updates are ordinary execution, not plan changes.
 
@@ -139,8 +134,8 @@ Unexpected blockers use:
 
 - Blocked: `⏳ GATE: Blocked: <reason>. Resolve and say "next" to continue.`
 
-Once the task list and evidence plan are ready, briefly describe what will be built, its verification,
-deferrals, and handoffs. Link the design and tasks, then use this skill's only approval gate:
+Once the task list and evidence plan are ready, briefly describe what will be built, its verification
+and handoffs. Link the design and tasks, then use this skill's only approval gate:
 
 - Build request: `⏳ GATE: Next: Design and implementation plan ready. Say "next" to approve them and begin implementation, or what to change.`
 - Plan request: `⏳ GATE: Next: Design and implementation plan ready. Say "next" to approve them for handoff, or what to change.`

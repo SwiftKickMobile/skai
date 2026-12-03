@@ -2,7 +2,7 @@ Managed-By: skai
 Managed-Id: guide.design-promotion
 Managed-Source: Guides/Design/design-promotion.md
 Managed-Adapter: repo-source
-Managed-Updated-At: 2026-11-26
+Managed-Updated-At: 2026-12-02
 
 # Design Promotion
 
@@ -97,7 +97,7 @@ Render the page; verify before writing checks:
    ([`known-gaps.md`](../Core/known-gaps.md)) in the package, nor, but for closed gaps' footnotes, in the change's promoted `design/` sub-packages, at any depth.
 2. `## Design Changes` is current, Review advanced and inputs reconciled (authoring's *Completion*).
 3. `add` and `modify` entries link drafts on the change page or request section, unless the
-   no-mockups ruling under `## Assumptions and TODOs` leaves them undrawn; undrawn entries never
+   no-mockups ruling under `## Assumptions` leaves them undrawn; undrawn entries never
    enter production. `remove` entries name the base design. A rename (`design-system-changes.md`)
    has no draft, links nothing and is not undrawn.
 4. The `design/` destination (*C5*) is absent.
@@ -151,7 +151,7 @@ Write `- [ ] C<n> <identity>` items in execution order.
   - Record changes carried to the base's own frames on their entries: a sentence on an add, a
     sub-change on a modify, a remove entry for a trim.
   - Fold footnotes (drop any whose gap the base owns or already footnotes) and decisions on base items (each still open) per
-    `change-requests.md`, mirrors per the tool guide; name the request in the base's `## Assumptions and TODOs`.
+    `change-requests.md`, mirrors per the tool guide; name the request in the base's `## Assumptions`.
 - `C4 Links point at the base` — repoint existing `add` and `modify` links, appended too,
   to where the base shows them; a `remove` entry keeps its name; re-render every page whose
   artifact changed, this package's too.

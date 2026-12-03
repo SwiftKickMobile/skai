@@ -368,7 +368,7 @@
         for (const it of box.items) {
           const k = itemKey(it, box); const sc = S[it.id]; const p = pos[k]; const full = isFull(it, k);
           const cellOut = !cellOn(it, box, full);   // grayed out: a reused cell drops its lighter look and grays like any other, keeping its arrow
-          let cls = "nb" + (full || cellOut ? "" : " ph") + (sc.todo ? " todo" : "");
+          let cls = "nb" + (full || cellOut ? "" : " ph");
           if (L) { if (full && it.id === state.selected) cls += " sel"; else if (L.keys.has(k)) cls += " near"; }
           if (state.domains.has(sc.domain)) cls += " near";
           if ((matches && matches.has(it.id)) || (lightChanged && lightChanged.has(it.id))) cls += " match";
@@ -536,7 +536,7 @@
     const fullAt = (t, source, kind) => H[t] ? H[t] === key(t, source, kind) : isCanonical(t, source, kind);   // the panel's home/reused follow the drawing
     panel.append(el("div", { class: "phead" },
       el("div", { class: "row1" }, el("h2", {}, s.label), el("button", { class: "close", onclick: () => { holdPlace = true; state.panel = false; render(); }, "aria-label": "Close" }, "×")),
-      el("p", { class: "sub" }, el("span", { class: "dom" }, el("i", { class: "dm", style: `--c:${domainColor[s.domain]}` }), `${domainLabel[s.domain]} domain`), s.todo ? ["·", "TODO"] : null)));
+      el("p", { class: "sub" }, el("span", { class: "dom" }, el("i", { class: "dm", style: `--c:${domainColor[s.domain]}` }), `${domainLabel[s.domain]} domain`))));
     const body = el("div", { class: "pbody" });
     // A route row names the route's own form factors, when it has them, before home or reused.
     const link = (id, kind, where, ffs) => el("button", { class: "lk", onclick: () => select(id, true) },
@@ -581,7 +581,6 @@
           el("div", { class: "pg" }, el("span", { class: "lab" }, "Scenes"),
             row(cell("Scene"), "A scene, drawn in full once, under the scene that is its home. The colour square is its domain; the legend in the top bar lists the domains."),
             row(cell("Scene", "ph", [icon("reuse", "")]), "A reused scene: it is reached from here too, but drawn in full elsewhere. Click it to go to the scene."),
-            row(cell("Scene", "todo"), "A TODO scene: part of the map, not yet built."),
             R ? row(cell("Scene", "", [], changeBadge()), "The scene is changed in this change package: the scene itself or one of its outgoing connections. Select it to read its changes in the side panel.") : null,
             row(el("span", { class: "licons" }, icon("note", "")), "The scene has a note. Select it to read the note in the side panel."),
             row(el("span", { class: "licons" }, icon("implements", "")), "The scene implements several variants, for example a reusable Web scene that displays the Privacy Policy and the Terms of Service; the panel lists them."),

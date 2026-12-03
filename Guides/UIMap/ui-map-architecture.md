@@ -2,7 +2,7 @@ Managed-By: skai
 Managed-Id: guide.ui-map-architecture
 Managed-Source: Guides/UIMap/ui-map-architecture.md
 Managed-Adapter: repo-source
-Managed-Updated-At: 2026-12-01
+Managed-Updated-At: 2026-12-02
 
 # UI Map Architecture
 
@@ -45,8 +45,7 @@ Skeleton:
 ## Provisional preview  the proposed map and render; maintained through Discussion
 ## Discussion           the design decisions and open items
 ## Map Changes          typed map change items from resolved decisions
-## Deferrals            approved map deferrals with TODO pointers; may be empty
-## Assumptions and TODOs map assumptions, nonblocking design notes, and map TODOs
+## Assumptions          map assumptions and nonblocking design notes
 ## Out of scope         scope boundaries the artifact deliberately doesn't address; may be empty
 ## Decision Log
 ```
@@ -90,7 +89,7 @@ At a planned gate: summarize what you did, include the current map-preview statu
 
 - Discussion complete — emitted when every non-gap `- [ ]` item in Discussion has been resolved (`- [x]`).
 
-**Completion** — Map Changes has no planned gate. Once the map change items, Deferrals, proposed map, render, and Assumptions and TODOs are in place, declare completion directly.
+**Completion** — Map Changes has no planned gate. Once the map change items, proposed map, render and Assumptions are in place, declare completion directly.
 
 **Blocked gates** — emitted when the agent cannot advance. Common reasons:
 
@@ -183,7 +182,7 @@ Keep each discussion item scoped to one map decision. If expressing the map surf
 
 Place a marker on the specific content line that needs input — never on a heading, never as a roll-up on a parent. The marker count equals the number of real decisions.
 
-Use `###` subsections only for actual Discussion topics: one or more `D#` items, or retained resolved items that still explain the current map. Do not create `###` headings merely to restate fully specified input. Capture fully specified input in `## Provisional preview`, `## Assumptions and TODOs`, and `## Map Changes` instead.
+Use `###` subsections only for actual Discussion topics: one or more `D#` items, or retained resolved items that still explain the current map. Do not create `###` headings merely to restate fully specified input. Capture fully specified input in `## Provisional preview`, `## Assumptions`, and `## Map Changes` instead.
 
 **Empty Discussion state:** If drafting or updating produces no `D#` items, and there are no retained resolved items that still explain the current map, leave `## Discussion` as one plain paragraph saying that nothing needs the supervisor's decision and that the proposed map is ready to review on the preview: "No choice here needs your decision; the proposed map is on the preview for review." Omit it whenever `## Discussion` contains any `D#` items.
 
@@ -197,7 +196,7 @@ Use `###` subsections only for actual Discussion topics: one or more `D#` items,
 
 **Route kind.** Read it from how the destination is actually presented when the design shows that — never from vague wording (see *Authoring a UI Map* in [`ui-map-guide.md`](ui-map-guide.md)). When the design doesn't show it, apply the Discussion rules above; where they call for a default, use the conventional one.
 
-**Display/data states are not structure.** Empty, populated, loading, and error are scene states, not separate scenes or `implements` variants — see *Authoring a UI Map* in [`ui-map-guide.md`](ui-map-guide.md). Capture them as notes, assumptions, or map TODOs when they matter to the discussion.
+**Display/data states are not structure.** Empty, populated, loading, and error are scene states, not separate scenes or `implements` variants — see *Authoring a UI Map* in [`ui-map-guide.md`](ui-map-guide.md). Capture them as notes or assumptions when they matter to the discussion.
 
 ### Provisional preview
 
@@ -216,7 +215,7 @@ The proposed map reflects the agent's current proposals and any resolved decisio
 
 The proposed map is YAML-first. Do not investigate render tooling before the artifact exists. If there is not enough concrete structure to produce a useful render, say so in `## Provisional preview`. Before a gate, check the proposed map for map-validity choices the renderer cannot infer: reused scenes with more than one inbound route need a visual home, and every modal destination needs an agreed `modal_style` from the declared vocabulary. Apply the Discussion rules above to these choices. Once `proposed-ui-map.yaml` exists and has enough structure to review, attempt to render it before the next gate: use any project-specific override first; otherwise use the default SKAI renderer's change package command from [`ui-map-guide.md`](ui-map-guide.md). If the render is not produced, the artifact and gate response must state the concrete reason — missing SKAI root, missing runtime dependency, renderer failure, invalid YAML, not useful yet, or another specific blocker. Do not leave render status as merely pending, and do not invent a non-SKAI render command.
 
-**Structural self-check before gating.** The renderer validates schema and semantics but not the authoring conventions — a non-collapsed single-root domain or a flattened scene renders fine. Before each gate, check the provisional against *Authoring a UI Map* in [`ui-map-guide.md`](ui-map-guide.md): single-root domains collapsed, non-root scenes nested under the route that reaches them, reused scenes with one home and a `primary_parent`, `common:` only for domain-agnostic scenes, and every section the supervisor reads consistent with the current proposed map — notes and assumptions describe nothing superseded, no now-resolved decision is still called `pending`, `open`, or `unresolved`, and on a reopen the inherited `## Map Changes` and `## Deferrals` — which describe the prior pass — are marked pending re-derivation (a first line `Pending re-derivation.` under each heading; the renderer then skips its entry check) rather than left reading as current. Fix the artifact before gating — the gate presents what the supervisor reviews.
+**Structural self-check before gating.** The renderer validates schema and semantics but not the authoring conventions — a non-collapsed single-root domain or a flattened scene renders fine. Before each gate, check the provisional against *Authoring a UI Map* in [`ui-map-guide.md`](ui-map-guide.md): single-root domains collapsed, non-root scenes nested under the route that reaches them, reused scenes with one home and a `primary_parent`, `common:` only for domain-agnostic scenes, and every section the supervisor reads consistent with the current proposed map — notes and assumptions describe nothing superseded, no now-resolved decision is still called `pending`, `open`, or `unresolved`, and on a reopen the inherited `## Map Changes` — which describes the prior pass — is marked pending re-derivation (a first line `Pending re-derivation.` under the heading; the renderer then skips its entry check) rather than left reading as current. Fix the artifact before gating — the gate presents what the supervisor reviews.
 
 **Domain structure line.** In `## Provisional preview`, record and keep current a one-line domain summary: name every domain, and for each non-collapsed (`scenes:`) domain list its root scenes. Collapsed domains are named only; a bucket lists its roots:
 
@@ -283,7 +282,7 @@ As the conversation evolves:
 - Split an unresolved item when one topic becomes multiple map decisions. The first resulting item keeps the ID; the others get new ones.
 - Add a follow-up item when a decision exposes a new map decision.
 - Remove an unresolved non-gap item when the direction changes so it no longer applies (a gap is resolved as omitted first, per *Resolution*). The artifact stays focused on the current map, not every abandoned branch.
-- Do not add follow-up items for unknowns that can be represented as assumptions, TODOs, or non-blocking notes without changing scene/route architecture.
+- Do not add follow-up items for unknowns that can be represented as assumptions or non-blocking notes without changing scene/route architecture.
 
 Keep IDs stable and never renumber existing items. Each `- [ ]` item resolves on the supervisor's explicit approval — check the box (`- [x]`) and append a `- **Decision** <succinct resolution>.` line as the last sub-bullet of the item. For gaps, remove **Gap**; Decision states the outcome in words and which it was: answered, placeholder adopted, or omitted. At most one Decision: replace it and log `decided` on change; only withdrawal without replacement reopens (remove Decision, uncheck, log `reopened`). End with append-only `## Decision Log`: `- <ID> decided|gap|reopened — <one line>` per state change; keep entries of removed items. Keep resolved decisions only while a map change cites them or they explain the current map. If a later direction subsumes, contradicts, or makes a resolved item misleading, collapse the topic around the current decision: revise the surviving item and remove stale items rather than carrying redundant history forward. Resolved items are not meeting minutes, but they must not erase why the decision existed: when the supervisor changes or rejects a recommendation, keep enough of the original options, proposal, and rationale to show what was changed, then use the Decision line for the current outcome. Keep the Kind label (`Question` / `Proposal` / `Tradeoff`) in the title so the original shape of the decision stays visible. No separate "Decisions" section — decisions stay inline next to their topic.
 
@@ -294,7 +293,7 @@ Keep IDs stable and never renumber existing items. Each `- [ ]` item resolves on
 Say what the thing is, says or does, not its schema field or rule name.
 
 Tells to check before writing:
-- Quote or paraphrase the real content — what a design actually shows, what a stale note actually says, what the map actually does — not `todos[scope=...]` or `primary_parent`.
+- Quote or paraphrase the real content — what a design actually shows, what a stale note actually says, what the map actually does — not `primary_parent`.
 - Don't cite rule names ("the modal-style convention", "the canonical-home rule"); state the situation instead.
 - Prefer "screen" / "route" / "name" over schema jargon where it reads more naturally.
 
@@ -306,7 +305,7 @@ Instead:
 
 ## Map Changes
 
-Once the advancing gate passes, produce the typed map change items by **diffing the base against the proposed map**: the frozen production map, or for a request its base's proposed map — every real difference, one entry per scene or domain (for a baseline there is no production map, so the whole proposed map is the difference). The resolved decisions supply each item's justification, not the set of items — the diff is what makes the section complete, so an attribute-level difference (a note, a `modal_style`) is listed even when no decision singled it out: its own entry, or a sub-change of its scene's. Also write the Deferrals section for any approved map deferrals.
+Once the advancing gate passes, produce the typed map change items by **diffing the base against the proposed map**: the frozen production map, or for a request its base's proposed map — every real difference, one entry per scene or domain (for a baseline there is no production map, so the whole proposed map is the difference). The resolved decisions supply each item's justification, not the set of items — the diff is what makes the section complete, so an attribute-level difference (a note, a `modal_style`) is listed even when no decision singled it out: its own entry, or a sub-change of its scene's.
 
 Map change items are written and updated only in Map Changes, never during Discussion.
 
@@ -317,10 +316,9 @@ Map change items are written and updated only in Map Changes, never during Discu
 Produce these together before completing:
 
 1. The typed map change items in the package's `ui-map-architecture.md`.
-2. The Deferrals section in the same artifact — one entry per approved map deferral, with TODO pointer and brief rationale. Omit the section if no deferrals were approved.
-3. The proposed map — `proposed-ui-map.yaml` in the package (a request's starts from its base's). The base stays frozen. Consult [`ui-map-guide.md`](ui-map-guide.md) for the YAML format and its *Authoring a UI Map* conventions.
-4. The render — run the project-specific render override when one exists; otherwise use the default SKAI renderer's change package command from [`ui-map-guide.md`](ui-map-guide.md) to produce the package's `proposed-ui-map.html`. The render also validates schema and semantic checks: dangling refs, duplicate canonical homes, `primary_parent`, required modal styles and their vocabulary, and related map constraints. Fix until valid; never present an invalid map. The HTML page is the review surface.
-5. The Assumptions and TODOs section — map assumptions, design notes that do not block the map, and any map TODOs added or updated.
+2. The proposed map — `proposed-ui-map.yaml` in the package (a request's starts from its base's). The base stays frozen. Consult [`ui-map-guide.md`](ui-map-guide.md) for the YAML format and its *Authoring a UI Map* conventions.
+3. The render — run the project-specific render override when one exists; otherwise use the default SKAI renderer's change package command from [`ui-map-guide.md`](ui-map-guide.md) to produce the package's `proposed-ui-map.html`. The render also validates schema and semantic checks: dangling refs, duplicate canonical homes, `primary_parent`, required modal styles and their vocabulary, and related map constraints. Fix until valid; never present an invalid map. The HTML page is the review surface.
+4. The Assumptions section — map assumptions and design notes that do not block the map.
 
 Before completion, update `## Provisional preview` so it no longer reads as an active Discussion status: the proposed map and render in the package are now the finished change package, pending review.
 
@@ -350,16 +348,6 @@ way its reason comes from the request's entry (its `D#` linked per that guide), 
 `; Change request: CR-<id> M<n>`. Then the `Pending re-derivation.`
 line is removed before the final render. A request whose base is the production
 map is implemented and promoted like any package.
-
-### Deferrals entry format
-
-One bullet per approved map deferral: bold title, TODO pointer, brief rationale.
-
-```
-- **<title>** — tracked by `<todo identifier>`. <Brief rationale: the kind of map work this is, why it is outside this artifact's scope>.
-```
-
-The TODO identifier may be a top-level `todos:` scope (e.g. `todos[scope=login]`) or a scene-level marker (e.g. `verify: { todo: true }`). For deferrals that require adding a new TODO in this pass, cite the new identifier the same way — the new TODO is part of the proposed map in Map Changes.
 
 ## Project Addendum
 

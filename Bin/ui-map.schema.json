@@ -42,11 +42,6 @@
       "description": "Domain-agnostic scenes shared across the app (e.g. a reusable Web component). Same item shape as a route container.",
       "type": "array",
       "items": { "$ref": "#/$defs/SceneListItem" }
-    },
-    "todos": {
-      "description": "Cross-cutting TODOs not tied to a single scene. Scene-level TODOs use the 'todo: true' flag on the scene instead.",
-      "type": "array",
-      "items": { "$ref": "#/$defs/Todo" }
     }
   },
   "$defs": {
@@ -103,7 +98,6 @@
           "description": "Required when this collapsed-domain root is reached by a modal route. Must be one of the document's top-level 'modal_styles', and implementations must use it.",
           "$ref": "#/$defs/ModalStyle"
         },
-        "todo": { "type": "boolean" },
         "note": { "type": "string" },
         "notes": { "$ref": "#/$defs/NotesList" },
         "primary_parent": { "type": "string" }
@@ -205,10 +199,6 @@
           "description": "How this scene is presented when reached by a modal route (e.g. sheet, full_screen, card). Required for every modal destination; one of the document's top-level 'modal_styles', or a map from form factor to style. Implementations must use this style.",
           "$ref": "#/$defs/ModalStyle"
         },
-        "todo": {
-          "description": "Boolean flag: when true, marks this scene as not yet implemented. Independent of the 'note' field.",
-          "type": "boolean"
-        },
         "note": {
           "description": "Single free-text note attached to the scene. For multiple notes or container-attached notes, use 'notes'.",
           "type": "string"
@@ -258,24 +248,6 @@
           }
         }
       ]
-    },
-    "Todo": {
-      "description": "A cross-cutting TODO. Use 'scope' to reference a scene ID; omit for app-wide concerns.",
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["note"],
-      "properties": {
-        "scope": {
-          "description": "Optional scene ID this TODO is scoped to.",
-          "type": "string",
-          "minLength": 1
-        },
-        "note": {
-          "description": "Free-text description of the TODO.",
-          "type": "string",
-          "minLength": 1
-        }
-      }
     }
   }
 }

@@ -165,3 +165,5 @@ Supersedes "(Out of scope)" in the bare-upstream amendment above and "the Out of
 ## Amendment — 2026-11-11: The Supervisor Picks The Route (skai#129)
 
 Rule 2's "file a change request upstream" hard-coded a route; a placeholder that seems wrong goes to the supervisor; for a non-base input, by `change-requests.md` rule 8, where the supervisor picks a direct edit or a request (the base is excluded there; corrected after #108 pass 4 round 4) (supervisor's #129 ruling; found by #108 design specs round 10). Size: 3,332 → 3,336; cap 3,350 holds (rule 6 already links `change-requests.md`).
+
+Amended 2026-12-02 (skai#119; standard: [`no-todos-design.md`](no-todos-design.md)): the UI Map has no mirror of a gap in the map file and gets no `gap` field (skai#82 closed as obsolete). Its own gaps are Discussion items, and inherited gaps are footnotes in its change list, per `ui-map-architecture-artifacts.md`. Rule 3 says so; Figma mirrors are unchanged. Size: 3,350 before, 3,347 after.

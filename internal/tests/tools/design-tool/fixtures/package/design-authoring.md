@@ -40,7 +40,7 @@ Pinned notes sit in their own group above the list.
   - **Justification** Resolved decision: D01
 V04 add state: not an entry (no list marker)
 
-## Assumptions and TODOs
+## Assumptions
 
 - None.
 

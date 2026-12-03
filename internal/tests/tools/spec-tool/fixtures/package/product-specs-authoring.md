@@ -123,7 +123,7 @@ Scoped change.
   - **Justification** Support input: the web app calls it done.
   - **Touches** glossary.md
 
-## Assumptions and TODOs
+## Assumptions
 
 - D2 is drafted under option A.
 

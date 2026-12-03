@@ -2,7 +2,7 @@ Managed-By: skai
 Managed-Id: guide.product-specs-promotion
 Managed-Source: Guides/ProductSpecs/product-specs-promotion.md
 Managed-Adapter: repo-source
-Managed-Updated-At: 2026-11-26
+Managed-Updated-At: 2026-12-02
 
 # Product Specs Promotion
 
@@ -167,7 +167,7 @@ Verify changed content at its projected base location. Use readiness output as e
   readiness missed is `C7`'s, wherever reported). Keep the approved diff; do not render after
   writing. Into a package, per `change-requests.md`: append entries to its
   `## Requirement Changes`, fold footnotes and base-item decisions, and name the
-  request in `## Assumptions and TODOs`; validate the base, whose author reconciles its list on reopen. Repair mechanically, never reword; record the write outcome,
+  request in `## Assumptions`; validate the base, whose author reconciles its list on reopen. Repair mechanically, never reword; record the write outcome,
   then confirmation/repair results, keeping failures. Check `C7` only on confirmed success, then archive.
 - `C8 Archive the package` — *Archive the package* below; promotion completes only after verified
   write and archival.

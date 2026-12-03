@@ -565,13 +565,13 @@ class Writers(unittest.TestCase):
         html = page.read_text()
         self.assertIn('<h3 class="section" id="stage-definitions">', html, "a Discussion topic heading carries its anchor")
         authoring = self.copy / "package/product-specs-authoring.md"
-        text = authoring.read_text().replace("  - **Proposal** A.\n", "  - **Proposal** A; see [the assumptions][assumptions].\n", 1) + "[assumptions]: #assumptions-and-todos\n"
+        text = authoring.read_text().replace("  - **Proposal** A.\n", "  - **Proposal** A; see [the assumptions][assumptions].\n", 1) + "[assumptions]: #assumptions\n"
         authoring.write_text(text)
         code, lines = run("render", "--catalog", "catalog", "--drafts", "package/proposed-product-specs",
                           "--authoring", "package/product-specs-authoring.md", fixtures=self.copy)
         self.assertEqual(code, 0, lines)
         html = page.read_text()
-        self.assertRegex(html, r'<a class="link" href="[^"]*product-specs-authoring\.md#assumptions-and-todos">the assumptions</a>', "a citation to a section the page omits is a plain link to the artifact at that section, not a chip")
+        self.assertRegex(html, r'<a class="link" href="[^"]*product-specs-authoring\.md#assumptions">the assumptions</a>', "a citation to a section the page omits is a plain link to the artifact at that section, not a chip")
 
     def test_render_citation_into_another_artifact_keeps_that_artifact(self):
         authoring = self.copy / "package/product-specs-authoring.md"

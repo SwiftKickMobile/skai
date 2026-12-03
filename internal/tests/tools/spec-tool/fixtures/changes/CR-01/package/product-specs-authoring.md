@@ -28,7 +28,7 @@ The listed Inputs determine the drafts.
   - **Justification** Catalog: the Drafting transition builds on the open question base D3, marked with a footnote.
   - **Touches** domains/workflow-stage.md
 
-## Assumptions and TODOs
+## Assumptions
 
 ## Out of scope
 

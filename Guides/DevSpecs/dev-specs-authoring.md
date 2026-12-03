@@ -2,7 +2,7 @@ Managed-By: skai
 Managed-Id: guide.dev-specs-authoring
 Managed-Source: Guides/DevSpecs/dev-specs-authoring.md
 Managed-Adapter: repo-source
-Managed-Updated-At: 2026-12-01
+Managed-Updated-At: 2026-12-02
 
 # Dev Specs Authoring
 
@@ -54,7 +54,7 @@ Use this order:
 ## API Sketch
 ## <additional review sections>             only when useful
 ## Implementation Design                    written after API approval
-## Assumptions and TODOs                     when present
+## Assumptions                               when present
 ## Non-goals                                 when present
 ## Delivery Slices                           only when activated
 ## Decision Log
@@ -77,10 +77,10 @@ The design is ready when:
 - `## Discussion` has no unchecked non-gap items.
 - `## API Sketch` is present.
 - `## Implementation Design` is present.
-- No assumption or TODO blocks implementation planning.
+- No assumption blocks implementation planning.
 - Every required sibling architecture artifact is ready.
 
-An assumption or TODO blocks if being wrong would change a resolved discussion decision (`D#`) or
+An assumption blocks if being wrong would change a resolved discussion decision (`D#`) or
 the API Sketch; otherwise record a non-blocking note.
 
 This structural screen is authoritative; do not add a mutable readiness status.

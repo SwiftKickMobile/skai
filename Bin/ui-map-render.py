@@ -73,10 +73,7 @@ the demo doc and the guide describe the same conventions in prose.
 2. SCENES
    - Every scene is rendered with the same shape: stadium `(["Label"])`.
    - Fill color encodes the scene's DOMAIN (see DOMAIN_PALETTE below).
-   - Two overrides take precedence over the plain domain fill:
-       * TODO scene (`todo: true`) → keeps the domain identity but signals the
-         unimplemented state: full-opacity domain color as a 2px stroke, with
-         the domain color at 0.3 alpha as the fill.
+   - One override takes precedence over the plain domain fill:
        * Pointer (non-canonical reference) → gray fill `#bdbdbd`, dark text.
    - Drop shadows are disabled via `filter: none` on every classDef.
    - Each scene's label is derived by humanizing its snake_case ID
@@ -177,8 +174,6 @@ the demo doc and the guide describe the same conventions in prose.
       factors in bold, styled and attached like the modal-style callout.
 
 11. WHAT IS NOT RENDERED
-    - Top-level `todos:` list: not rendered visually; surfaced via a separate
-      report mode (TODO: not yet implemented in this script).
     - Cross-platform `platform:` field: not rendered; informational only.
 
 12. HTML OUTPUT (--html)
@@ -196,7 +191,7 @@ the demo doc and the guide describe the same conventions in prose.
     - The model carries, per scene: id, humanized label, domain, canonical
       home (visual parent and route kind, rule 4), route containers in YAML
       order with their destinations, `implements`, `modal_style`, notes
-      (with `at:` when attached to a route container, rule 9), `todo`, its
+      (with `at:` when attached to a route container, rule 9), its
       `form_factor` (`formFactors`, null when unmarked), and every inbound
       route; a route container with a marked route carries `formFactors`, one
       entry per destination (null when unmarked). Plus the domain list in
@@ -400,11 +395,7 @@ DOMAIN_PALETTE: tuple[str, ...] = (
     "#F277D5",  # 9
 )
 
-# Overrides — applied after domain assignment.
-# TODO scenes render with the domain stroke + a 0.3-alpha domain fill so the
-# domain stays identifiable but the unimplemented state is unmistakable.
-TODO_FILL_ALPHA = 0.3
-TODO_STROKE_WIDTH = "2px"
+# Override — applied after domain assignment.
 POINTER_FILL = "#bdbdbd"
 
 TEXT_DARK = "#231f20"
@@ -413,12 +404,6 @@ TEXT_DARK = "#231f20"
 # domain-legend entries). Smaller than the default scene font so these read
 # as secondary to the main scene graph.
 SMALL_FONT_SIZE = "13px"
-
-
-def _hex_with_alpha(hex_str: str, alpha: float) -> str:
-    """Return an 8-digit hex (#RRGGBBAA). Mermaid classDef rejects rgba()."""
-    h = hex_str.lstrip("#")
-    return f"#{h}{round(alpha * 255):02X}"
 
 
 # ---------------------------------------------------------------------------
@@ -441,7 +426,6 @@ class Model:
     modal_styles: list[str] = field(default_factory=list)  # project modal-style vocabulary
     form_factors: list[str] = field(default_factory=list)  # project form-factor vocabulary
     route_form_factors: dict[tuple[str, str, str], list[str]] = field(default_factory=dict)  # marked routes
-    todos: list[dict[str, Any]] = field(default_factory=list)
 
 
 # ---------------------------------------------------------------------------
@@ -711,7 +695,6 @@ def build_model(data: dict[str, Any]) -> Model:
         modal_styles=modal_styles,
         form_factors=form_factors,
         route_form_factors=route_form_factors,
-        todos=data.get("todos", []) or [],
     )
 
 
@@ -1031,9 +1014,6 @@ def render(model: Model) -> str:
     # ===== Class definitions =====
 
     # Per-domain fills. The legend entry and all scenes in that domain share the class.
-    # TODO and pointer scenes are excluded here; they get override classes below.
-    todo_ids = [sid for sid, body in model.scenes.items() if body.get("todo")]
-    todo_set = set(todo_ids)
     for i, domain_id in enumerate(model.domain_order):
         color = DOMAIN_PALETTE[i]
         cls = _domain_class_name(domain_id)
@@ -1043,24 +1023,10 @@ def render(model: Model) -> str:
         domain_scenes = [
             sid
             for sid, d in model.scene_domain.items()
-            if d == domain_id and sid not in todo_set
+            if d == domain_id
         ]
         members = [f"leg_{domain_id}", *domain_scenes]
         out.append(f"    class {','.join(members)} {cls}")
-
-    # TODO override — per-domain: domain-color stroke, 0.3-alpha domain fill.
-    todo_by_domain: dict[str, list[str]] = {}
-    for sid in todo_ids:
-        todo_by_domain.setdefault(model.scene_domain[sid], []).append(sid)
-    for domain_id, sids in todo_by_domain.items():
-        base_color = DOMAIN_PALETTE[model.domain_order.index(domain_id)]
-        cls = f"{domain_id}_todo"
-        fill = _hex_with_alpha(base_color, TODO_FILL_ALPHA)
-        out.append(
-            f"    classDef {cls} fill:{fill},stroke:{base_color},"
-            f"stroke-width:{TODO_STROKE_WIDTH},color:{TEXT_DARK},filter:none"
-        )
-        out.append(f"    class {','.join(sids)} {cls}")
 
     # Pointer override
     if pointer_ids:
@@ -1406,7 +1372,6 @@ def build_viewer_model(model: Model, package: str = "Production", review: dict[s
             "modalStyle": body.get("modal_style"),
             "formFactors": body.get("form_factor"),
             "notes": notes,
-            "todo": bool(body.get("todo")),
             "reachedFrom": [{"source": p, "kind": k} for p, k in model.inbound[sid]],
         }
     return {
